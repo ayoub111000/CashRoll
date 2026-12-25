@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "تحدّي — من 100 إلى 100,000 درهم",
+  "short_name": "تحدّي",
+  "description": "تحدي 100 درهم إلى 100,000 درهم. يعمل دون اتصال بالإنترنت.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#0d141e",
+  "theme_color": "#34d6a0",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

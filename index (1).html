@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0d141e">
+  <meta name="description" content="تحدي 100 درهم إلى 100,000 درهم. مساحة شخصية لتسيير الصفقات، تتبع الأرباح وبناء عادات تجارية أفضل. يعمل دون اتصال بالإنترنت.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="تحدّي">
+  <meta name="application-name" content="تحدّي">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" id="app-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%2334d6a0'/%3E%3Cpath d='M16 43V31h8v12m6 0V24h8v19m6 0V15h8v28' fill='none' stroke='%230d141e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="apple-icon" href="apple-touch-icon.png">
+  <link rel="manifest" id="app-manifest" href="manifest.json">
+  <title>تحدّي — من 100 إلى 100,000 درهم</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d141e;--sidebar:#0a111a;--card:#141e2b;--card-hover:#192636;--field:#101924;--border:#253141;--text:#eef3f8;--muted:#8e9bad;--faint:#607187;--green:#34d6a0;--green-dark:#072e25;--green-soft:rgba(52,214,160,.10);--purple:#aa93ff;--purple-soft:rgba(170,147,255,.12);--blue:#69a9ff;--blue-soft:rgba(105,169,255,.12);--amber:#f3bd65;--amber-soft:rgba(243,189,101,.12);--red:#ff7f8a;--red-soft:rgba(255,127,138,.11);--shadow:0 8px 28px rgba(0,0,0,.08);--radius:15px;--sidebar-width:226px}
+    [data-theme="light"]{color-scheme:light;--bg:#f3f6fa;--sidebar:#ffffff;--card:#ffffff;--card-hover:#f6f9fc;--field:#f7f9fc;--border:#e3e9f0;--text:#182638;--muted:#6c7c90;--faint:#91a0b1;--green:#119b72;--green-dark:#e4f8f0;--green-soft:rgba(17,155,114,.09);--purple:#8863df;--purple-soft:rgba(136,99,223,.10);--blue:#377bd7;--blue-soft:rgba(55,123,215,.10);--amber:#b57a19;--amber-soft:rgba(181,122,25,.10);--red:#d64f62;--red-soft:rgba(214,79,98,.09);--shadow:0 6px 20px rgba(29,48,76,.035)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:13px;line-height:1.65;min-width:320px;transition:background .2s,color .2s}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button{color:inherit}button:disabled{cursor:not-allowed;opacity:.45}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:4px}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--green)!important;box-shadow:0 0 0 3px var(--green-soft)}::selection{background:rgba(52,214,160,.3)}h1,h2,h3,p{margin:0}svg{display:inline-block;vertical-align:middle;flex-shrink:0}.icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.icon.sm{width:15px;height:15px}.icon.lg{width:23px;height:23px}.muted{color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}.purple{color:var(--purple)}.blue{color:var(--blue)}.num{font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.hidden{display:none!important}
+    .sidebar{width:var(--sidebar-width);position:fixed;top:0;bottom:0;right:0;background:var(--sidebar);border-left:1px solid var(--border);padding:29px 17px 18px;display:flex;flex-direction:column;z-index:50;transition:transform .25s}.brand{display:flex;align-items:center;gap:11px;padding:0 11px}.brand-mark{width:41px;height:41px;background:var(--green);border-radius:12px;display:grid;place-items:center;color:#0a201b;box-shadow:0 4px 18px rgba(52,214,160,.13)}.brand-mark .icon{width:27px;height:27px;stroke-width:2.3}.brand-name{font-size:25px;font-weight:750;line-height:1.2;letter-spacing:-.8px}.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}.workspace{margin:30px 0 23px;border:1px solid var(--border);border-radius:11px;padding:10px;display:flex;align-items:center;gap:9px;background:var(--card)}.workspace-avatar{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--purple-soft);color:var(--purple);font-weight:700}.workspace-title{font-size:11px;font-weight:650}.workspace-sub{font-size:9px;color:var(--muted)}.workspace .icon{margin-right:auto;color:var(--muted);width:14px}.nav-label{color:var(--faint);font-size:10px;font-weight:600;padding:0 13px;margin:8px 0 10px;letter-spacing:.3px}.nav{display:flex;flex-direction:column;gap:5px}.nav-btn{border:0;background:transparent;border-radius:9px;display:flex;align-items:center;gap:11px;text-align:right;padding:11px 13px;color:var(--muted);width:100%;font-size:12px;transition:.18s}.nav-btn:hover{background:var(--card);color:var(--text)}.nav-btn.active{background:var(--green-soft);color:var(--green);font-weight:650}.nav-btn.active:before{content:"";position:absolute;right:0;height:23px;width:3px;background:var(--green);border-radius:4px 0 0 4px}.nav-btn .icon{width:18px;height:18px}.nav-count{margin-right:auto;font-size:10px;background:var(--card);padding:1px 7px;border-radius:5px;color:var(--muted)}.sidebar-divider{height:1px;background:var(--border);margin:20px 10px 13px}.sidebar-bottom{margin-top:auto;padding-top:28px}.motivation{border:1px solid var(--border);border-radius:13px;padding:15px 12px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(52,214,160,.09),transparent 75%),var(--card);overflow:hidden}.growth-art{height:81px;width:128px;margin:0 auto 4px}.motivation h3{font-size:12px;margin-bottom:4px}.motivation p{font-size:10px;color:var(--muted)}.motivation button{background:transparent;border:0;color:var(--green);font-size:10px;margin-top:10px;display:inline-flex;gap:6px;align-items:center}.offline-status{display:flex;align-items:center;gap:8px;padding:18px 10px 0;font-size:10px;color:var(--muted)}.status-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(52,214,160,.25)}.offline-status .icon{margin-right:auto;color:var(--faint);width:15px}
+    .main{margin-right:var(--sidebar-width);padding:0 28px 24px;max-width:1700px}.topbar{height:65px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:15px}.breadcrumbs{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.breadcrumbs .icon{width:15px;height:15px}.breadcrumbs .separator{color:var(--faint)}.breadcrumbs strong{color:var(--text);font-weight:500}.topbar-actions{display:flex;align-items:center;gap:8px}.date-label{font-size:10px;color:var(--muted);margin-left:14px;display:flex;gap:6px;align-items:center}.date-label .icon{width:14px}.icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--muted);transition:.18s}.icon-btn:hover{color:var(--text);background:var(--card-hover);border-color:var(--faint)}.icon-btn .icon{width:17px;height:17px}.avatar{width:33px;height:33px;border-radius:50%;background:linear-gradient(135deg,#cbbdff,#8d76d8);display:grid;place-items:center;color:#281b47;font-size:13px;font-weight:750;margin-right:5px;border:3px solid var(--card)}.menu-btn{display:none}.page-heading{padding:25px 0 21px;display:flex;align-items:center;justify-content:space-between;gap:18px}.eyebrow{font-size:10px;display:flex;gap:6px;align-items:center;color:var(--green);margin-bottom:6px}.eyebrow .icon{width:13px;height:13px}.page-heading h1{font-size:25px;font-weight:750;line-height:1.5;letter-spacing:-.6px}.heading-arrow{color:var(--green);margin:0 6px;font-size:25px;font-weight:400}.heading-goal{color:var(--green)}.page-heading p{font-size:11px;color:var(--muted);margin-top:5px}.heading-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:9px 14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:11px;font-weight:600;min-height:37px;transition:transform .15s,background .18s,border-color .18s;white-space:nowrap}.btn:hover{background:var(--card-hover);border-color:var(--faint);transform:translateY(-1px)}.btn:active{transform:translateY(0)}.btn .icon{width:16px;height:16px}.btn-primary{background:var(--green);border-color:var(--green);color:#08271e}.btn-primary:hover{background:#51e3b2;border-color:#51e3b2}.btn-danger{background:var(--red-soft);border-color:rgba(255,127,138,.25);color:var(--red)}.btn-danger:hover{background:var(--red);color:#fff;border-color:var(--red)}.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn-ghost:hover{background:var(--card);border-color:var(--border);color:var(--text)}.btn-sm{padding:6px 10px;min-height:29px;font-size:10px}.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.kpi{padding:16px 17px 13px;position:relative;overflow:hidden}.kpi-top{display:flex;align-items:center;gap:9px}.kpi-icon{width:33px;height:33px;border-radius:9px;display:grid;place-items:center}.kpi-icon .icon{width:18px;height:18px}.kpi-label{font-size:11px;color:var(--muted);font-weight:500}.kpi-info{margin-right:auto;color:var(--faint);width:13px;height:13px}.kpi-value{font-size:29px;font-weight:700;letter-spacing:-.8px;line-height:1.3;margin-top:10px;display:flex;align-items:baseline;gap:6px}.kpi-unit{font-size:10px;font-weight:400;color:var(--muted);letter-spacing:0}.kpi-bottom{margin-top:9px;font-size:9px;color:var(--muted);display:flex;align-items:center;gap:5px;min-height:18px}.kpi-bottom .icon{width:12px;height:12px}.kpi-bottom .pill{font-size:9px;padding:2px 5px;border-radius:4px;font-weight:600}.kpi-trend{position:absolute;bottom:19px;left:16px;width:62px;height:27px;opacity:.8}.kpi-trend polyline{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kpi-trend path{fill:var(--green-soft)}
+    .progress-card{margin-top:16px;padding:16px 19px 13px;position:relative;overflow:hidden}.progress-header{display:flex;align-items:center;justify-content:space-between;gap:15px}.progress-title{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:650}.progress-title .icon{color:var(--green);width:18px;height:18px}.phase-pill{font-size:9px;background:var(--green-soft);color:var(--green);border:1px solid rgba(52,214,160,.17);border-radius:5px;padding:2px 7px;font-weight:500}.progress-meta{display:flex;align-items:center;gap:13px;font-size:10px}.protection-pill{color:var(--green);display:flex;gap:5px;align-items:center;font-size:9px}.protection-pill .icon{width:13px;height:13px}.progress-percent{font-size:18px;font-weight:700;color:var(--green);line-height:1}.progress-percent small{font-size:9px;font-weight:400;color:var(--muted);margin-right:4px}.progress-track{height:8px;background:var(--field);border-radius:10px;margin-top:15px;overflow:hidden;position:relative}.progress-fill{height:100%;min-width:4px;background:linear-gradient(90deg,#148d6d,var(--green));border-radius:10px;transition:width .6s;box-shadow:0 0 15px rgba(52,214,160,.3)}.progress-track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(142,155,173,.18) calc(25% - 1px),rgba(142,155,173,.18) 25%)}.progress-labels{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:7px}.progress-labels span{display:flex;gap:4px;align-items:center}.progress-labels .icon{width:11px;height:11px}
+    .analytics-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:16px;margin-top:16px}.chart-card{padding:17px 18px 12px;min-width:0}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:650}.section-title .icon{width:17px;height:17px;color:var(--muted)}.section-subtitle{font-size:9px;color:var(--muted);margin-top:2px}.segmented{display:flex;gap:3px;background:var(--field);border:1px solid var(--border);border-radius:7px;padding:3px}.segmented button{background:transparent;border:0;color:var(--muted);font-size:9px;padding:3px 9px;border-radius:4px;white-space:nowrap}.segmented button.active{background:var(--card-hover);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}.chart-summary{display:flex;gap:9px;align-items:center;margin-top:9px}.chart-summary strong{font-size:20px;letter-spacing:-.5px}.chart-summary small{font-size:9px;color:var(--muted)}.chart-gain{font-size:9px;color:var(--green);display:flex;gap:3px;align-items:center}.chart-gain .icon{width:12px;height:12px}.chart-wrap{height:165px;position:relative;margin-top:3px}.chart-wrap canvas{width:100%;height:100%;display:block;touch-action:pan-y}.chart-tooltip{position:absolute;z-index:5;pointer-events:none;background:var(--sidebar);border:1px solid var(--border);box-shadow:0 8px 20px rgba(0,0,0,.2);border-radius:8px;padding:8px 11px;min-width:115px;font-size:10px;transform:translate(-50%,-100%);white-space:nowrap}.chart-tooltip strong{display:block;color:var(--green);font-size:13px}.chart-tooltip span{color:var(--muted);font-size:9px}.chart-metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--border);margin-top:6px;padding-top:10px}.chart-metric{display:flex;align-items:center;gap:8px;font-size:10px}.chart-metric+.chart-metric{border-right:1px solid var(--border);padding-right:15px}.chart-metric .icon{color:var(--muted);width:16px;height:16px}.chart-metric span{color:var(--muted);font-size:9px}.chart-metric strong{font-size:12px;font-weight:650;margin-right:auto}.chart-metric small{font-size:8px;color:var(--muted);font-weight:400}.category-card{padding:17px 17px 12px}.text-btn{border:0;background:transparent;color:var(--green);font-size:9px;padding:0;display:inline-flex;gap:4px;align-items:center}.text-btn .icon{width:12px;height:12px}.category-list{margin-top:12px;display:flex;flex-direction:column;gap:11px}.category-row{display:grid;grid-template-columns:29px 1fr auto;gap:8px;align-items:center;background:transparent;border:0;width:100%;text-align:right;padding:0}.category-row:hover .category-name{color:var(--green)}.category-icon{width:29px;height:29px;border-radius:8px;display:grid;place-items:center}.category-icon .icon{width:15px;height:15px}.category-name{font-size:10px;font-weight:600}.category-detail{font-size:8px;color:var(--muted);margin-top:1px}.category-profit{font-size:11px;font-weight:650;text-align:left}.category-bar{height:3px;background:var(--field);border-radius:3px;margin-top:5px;overflow:hidden}.category-bar span{height:100%;display:block;border-radius:3px}.category-bottom{font-size:8px;color:var(--muted);margin-top:12px;display:flex;gap:5px;align-items:center}.category-bottom .icon{width:11px;height:11px}
+    .badges-section{margin-top:18px}.badges-heading{margin-bottom:10px}.badge-count{font-size:9px;color:var(--muted);font-weight:400;margin-right:3px}.badge-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.badge-card{display:flex;align-items:center;gap:10px;padding:12px 11px;text-align:right;border:1px solid var(--border);border-radius:12px;background:var(--card);min-width:0;transition:.18s;position:relative;overflow:hidden}.badge-card:hover{border-color:var(--faint);transform:translateY(-2px)}.badge-symbol{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;position:relative;flex-shrink:0}.badge-symbol .icon{width:23px;height:23px;stroke-width:1.7}.badge-card.unlocked .badge-symbol:after{content:"";position:absolute;inset:3px;border:1px solid currentColor;opacity:.18;border-radius:9px}.badge-name{font-size:10px;font-weight:650;white-space:nowrap}.badge-desc{font-size:8px;color:var(--muted);margin-top:2px}.badge-status{font-size:8px;color:var(--green);margin-top:3px;display:flex;align-items:center;gap:3px}.badge-status .icon{width:10px;height:10px}.badge-card.locked .badge-symbol{filter:grayscale(.8);opacity:.6}.badge-card.locked .badge-status{color:var(--faint)}.badge-card.locked{background:var(--bg)}.badge-lock{position:absolute;left:8px;top:8px;width:10px;height:10px;color:var(--faint)}
+    .ledger-section{margin-top:21px}.ledger-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.ledger-title{font-size:14px;font-weight:650;display:flex;gap:8px;align-items:center}.ledger-title .count{font-size:9px;color:var(--muted);background:var(--card);border:1px solid var(--border);padding:1px 7px;border-radius:6px;font-weight:400}.ledger-subtitle{font-size:9px;color:var(--muted);margin-top:3px}.ledger-tools{display:flex;gap:8px;align-items:center}.search-box{position:relative}.search-box .icon{position:absolute;right:10px;top:10px;width:15px;height:15px;color:var(--muted)}.search-box input{width:215px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:8px 33px 8px 10px;font-size:10px;height:35px}.search-box input::placeholder{color:var(--faint)}.select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:8px;font-size:10px;padding:8px 10px;min-height:35px;max-width:150px}.filter-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.filter-chips{display:flex;gap:5px;flex-wrap:wrap}.filter-chip{display:flex;gap:5px;align-items:center;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);padding:5px 10px;font-size:10px}.filter-chip:hover{color:var(--text);background:var(--card)}.filter-chip.active{color:var(--green);background:var(--green-soft);border-color:rgba(52,214,160,.19)}.filter-chip .filter-dot{width:5px;height:5px;background:currentColor;border-radius:50%}.filter-chip .filter-count{font-size:8px;opacity:.7}.stale-note{color:var(--amber);font-size:9px;display:flex;gap:4px;align-items:center}.stale-note .icon{width:12px;height:12px}.table-card{overflow:hidden}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}thead{background:var(--field)}th{color:var(--muted);font-size:9px;font-weight:500;padding:11px 12px;border-bottom:1px solid var(--border)}th:first-child{padding-right:17px}td{padding:11px 12px;border-bottom:1px solid var(--border);font-size:10px}td:first-child{padding-right:17px}tbody tr:last-child td{border-bottom:0}tbody tr{transition:background .15s}tbody tr:hover{background:var(--card-hover)}.sort-btn{border:0;background:transparent;color:inherit;font-size:inherit;display:inline-flex;gap:4px;align-items:center;padding:0}.sort-btn .icon{width:11px;height:11px}.thumb-btn{width:39px;height:39px;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--border);background:var(--field);display:block}.thumb-btn img{width:100%;height:100%;object-fit:cover;transition:transform .2s}.thumb-btn:hover img{transform:scale(1.1)}.trade-name{font-size:10px;font-weight:600;max-width:190px;overflow:hidden;text-overflow:ellipsis}.trade-note{color:var(--muted);font-size:8px;margin-top:3px;max-width:200px;overflow:hidden;text-overflow:ellipsis}.trade-category{color:var(--muted);font-size:8px;display:flex;gap:4px;align-items:center;margin-top:1px}.trade-category i{width:4px;height:4px;border-radius:50%;display:inline-block}.date-cell{color:var(--muted);font-size:9px}.date-cell small{font-size:8px;display:block;color:var(--faint);margin-top:2px}.amount{font-weight:550;font-size:11px}.amount small{font-size:8px;color:var(--muted);font-weight:400}.status-pill{display:inline-flex;gap:4px;align-items:center;border-radius:5px;padding:3px 7px;font-size:8px}.status-pill i{width:4px;height:4px;border-radius:50%;background:currentColor}.status-open{background:var(--blue-soft);color:var(--blue)}.status-sold{background:var(--green-soft);color:var(--green)}.status-stale{background:var(--amber-soft);color:var(--amber)}.row-actions{display:flex;gap:4px}.row-action{width:26px;height:26px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--muted);display:grid;place-items:center;padding:0}.row-action .icon{width:13px;height:13px}.row-action:hover{background:var(--field);color:var(--text);border-color:var(--faint)}.row-action.sell{color:var(--green);background:var(--green-soft);border-color:rgba(52,214,160,.18)}.row-action.delete:hover{color:var(--red);background:var(--red-soft);border-color:var(--red)}.table-footer{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);color:var(--muted);font-size:9px}.pagination{display:flex;gap:4px;align-items:center}.page-btn{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:5px;min-width:25px;height:25px;font-size:9px;padding:0 6px}.page-btn.active{background:var(--green-soft);border-color:rgba(52,214,160,.2);color:var(--green)}.page-btn .icon{width:12px;height:12px}.empty-state{text-align:center;padding:35px 15px;color:var(--muted);white-space:normal}.empty-state .icon{width:30px;height:30px;color:var(--faint);margin-bottom:9px}.empty-state h3{font-size:13px;color:var(--text);margin-bottom:5px}.empty-state p{font-size:11px}.empty-state button{margin-top:12px}.data-footer{margin-top:21px;padding-top:17px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:15px}.data-actions{display:flex;gap:6px;flex-wrap:wrap}.data-actions .btn{font-size:9px;min-height:30px;padding:6px 9px}.data-actions .icon{width:13px;height:13px}.storage-badge{font-size:9px;color:var(--muted);display:flex;gap:7px;align-items:center}.storage-badge .icon{width:15px;height:15px;color:var(--green)}.storage-badge strong{font-weight:500;color:var(--text)}.footer-note{display:flex;justify-content:space-between;color:var(--faint);font-size:8px;margin-top:15px;gap:10px}.footer-note button{font-size:8px;border:0;background:transparent;color:var(--muted);padding:0;text-decoration:underline;text-underline-offset:3px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,8,15,.72);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;padding:22px;animation:fadeIn .18s}.modal{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 25px 100px rgba(0,0,0,.35);width:520px;max-width:100%;max-height:92vh;overflow-y:auto;animation:modalIn .2s}.modal.wide{width:760px}.modal.story-modal{width:470px}.modal-header{display:flex;align-items:center;justify-content:space-between;padding:19px 22px;border-bottom:1px solid var(--border);gap:12px}.modal-title{font-size:16px;font-weight:700;display:flex;gap:9px;align-items:center}.modal-title .icon{color:var(--green);width:21px;height:21px}.modal-subtitle{font-size:10px;color:var(--muted);margin-top:3px}.modal-body{padding:21px 22px}.modal-footer{display:flex;gap:8px;justify-content:flex-end;padding:15px 22px;border-top:1px solid var(--border);background:var(--field);border-radius:0 0 18px 18px}.modal-footer .btn{font-size:11px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label,.field-label{font-size:11px;font-weight:550}.field label .required{color:var(--green)}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);background:var(--field);color:var(--text);border-radius:8px;padding:9px 11px;font-size:12px;min-height:39px;transition:border .15s}.field textarea{resize:vertical;min-height:75px}.field input::placeholder,.field textarea::placeholder{color:var(--faint)}.field small{font-size:9px;color:var(--muted)}.field input[type="date"]{direction:ltr;text-align:right}.field input[type="number"]{direction:ltr;text-align:right}.input-with-unit{position:relative}.input-with-unit input{padding-left:48px}.input-with-unit span{position:absolute;left:11px;top:10px;font-size:10px;color:var(--muted)}.trade-form-layout{display:grid;grid-template-columns:1fr 180px;gap:20px}.image-upload{border:1px dashed var(--faint);border-radius:12px;background:var(--field);padding:15px 11px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:175px;overflow:hidden}.image-upload .upload-icon{width:39px;height:39px;border-radius:11px;background:var(--green-soft);color:var(--green);display:grid;place-items:center}.image-upload p{font-size:10px;color:var(--muted)}.image-upload small{font-size:8px;color:var(--faint)}.image-upload img{width:100%;height:140px;object-fit:cover;border-radius:8px}.image-actions{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.image-actions .btn{font-size:9px;padding:5px 8px;min-height:28px}.image-actions .icon{width:13px;height:13px}.image-panel{display:flex;flex-direction:column;gap:10px}.image-panel .field-label{margin-bottom:0}.image-note{font-size:9px;color:var(--muted);line-height:1.8}.rating-row{display:flex;gap:5px;align-items:center}.star-btn{background:transparent;border:0;padding:0;color:var(--faint);font-size:23px;line-height:1}.star-btn.active{color:var(--amber)}.rating-row span{font-size:9px;color:var(--muted);margin-right:6px}.form-notice{border:1px solid rgba(243,189,101,.25);background:var(--amber-soft);color:var(--amber);border-radius:8px;padding:10px 12px;font-size:10px;display:flex;gap:7px;align-items:flex-start;margin-top:15px}.form-notice .icon{width:16px;height:16px;margin-top:2px}.form-notice.error{border-color:rgba(255,127,138,.25);color:var(--red);background:var(--red-soft)}.net-preview{background:var(--green-soft);border:1px solid rgba(52,214,160,.2);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-top:15px}.net-preview span{font-size:11px;color:var(--muted)}.net-preview strong{font-size:20px;color:var(--green)}.net-preview small{font-size:10px;font-weight:400}.toggle-row{display:flex;justify-content:space-between;gap:15px;align-items:center;border:1px solid var(--border);border-radius:10px;padding:13px;margin:17px 0}.toggle-title{font-size:12px;font-weight:600;display:flex;gap:7px;align-items:center}.toggle-title .icon{width:17px;height:17px;color:var(--green)}.toggle-desc{font-size:9px;color:var(--muted);margin-top:4px}.switch{position:relative;display:inline-block;width:37px;height:21px;flex-shrink:0}.switch input{opacity:0;width:0;height:0}.switch span{position:absolute;inset:0;border-radius:20px;background:var(--faint);cursor:pointer;transition:.2s}.switch span:before{content:"";position:absolute;right:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.2s}.switch input:checked+span{background:var(--green)}.switch input:checked+span:before{transform:translateX(-16px)}.switch input:focus-visible+span{outline:2px solid var(--green);outline-offset:3px}.settings-note{background:var(--field);border:1px solid var(--border);padding:12px;border-radius:9px;display:flex;gap:8px;font-size:10px;color:var(--muted);margin-top:17px}.settings-note .icon{width:17px;height:17px;color:var(--green)}.badge-manager-list{display:flex;flex-direction:column;gap:9px;margin-top:15px}.badge-manager-row{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:9px;padding:10px}.badge-manager-row .badge-symbol{width:34px;height:34px}.badge-manager-row .badge-symbol .icon{width:20px;height:20px}.badge-manager-row .row-actions{margin-right:auto}.badge-manager-row h3{font-size:11px}.badge-manager-row p{font-size:9px;color:var(--muted)}.color-options{display:flex;gap:8px}.color-option{width:27px;height:27px;border-radius:50%;border:3px solid transparent;cursor:pointer}.color-option.selected{outline:2px solid var(--text);outline-offset:2px}.badge-preview{display:flex;justify-content:center;align-items:center;gap:12px;background:var(--field);border-radius:11px;padding:15px;margin-top:15px}.badge-preview .badge-symbol{width:52px;height:52px}.badge-preview .badge-symbol .icon{width:29px;height:29px}.badge-detail{text-align:center}.badge-detail .badge-symbol{width:78px;height:78px;border-radius:22px;margin:0 auto 15px}.badge-detail .badge-symbol .icon{width:43px;height:43px}.badge-detail h3{font-size:20px;margin-bottom:7px}.badge-detail p{font-size:12px;color:var(--muted)}.badge-detail .badge-progress{height:6px;border-radius:8px;background:var(--field);overflow:hidden;margin-top:18px}.badge-progress span{height:100%;display:block;background:var(--green);border-radius:8px}.badge-detail .badge-progress-label{margin-top:7px;font-size:10px}.confirm-icon{width:53px;height:53px;border-radius:15px;display:grid;place-items:center;background:var(--red-soft);color:var(--red);margin-bottom:15px}.confirm-icon .icon{width:27px;height:27px}.confirm-copy{font-size:12px;color:var(--muted);line-height:1.9}.confirm-copy strong{color:var(--text)}.confirm-check{display:flex;gap:8px;align-items:center;font-size:11px;margin-top:17px}.confirm-check input{accent-color:var(--green);width:16px;height:16px}.lightbox-image{width:100%;max-height:370px;object-fit:contain;background:var(--field);border-radius:11px;display:block}.lightbox-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.lightbox-details div{padding:10px;background:var(--field);border-radius:8px;font-size:10px;color:var(--muted)}.lightbox-details strong{display:block;font-size:14px;color:var(--text);margin-top:3px}.lightbox-notes{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.9}.story-preview{display:block;width:100%;max-width:320px;height:auto;border-radius:12px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.2)}.story-note{text-align:center;font-size:10px;color:var(--muted);margin-top:12px}.install-steps{padding-right:18px;font-size:11px;color:var(--muted);line-height:2.2}.install-steps strong{color:var(--text)}.toast-container{position:fixed;bottom:23px;left:23px;z-index:200;display:flex;flex-direction:column;gap:8px;width:350px;max-width:calc(100vw - 32px);pointer-events:none}.toast{pointer-events:auto;display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:var(--card);border:1px solid var(--border);border-radius:11px;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:toastIn .25s;font-size:11px}.toast>.icon{width:19px;height:19px;color:var(--green);margin-top:2px}.toast.warn>.icon{color:var(--amber)}.toast.error>.icon{color:var(--red)}.toast.info>.icon{color:var(--blue)}.toast button{margin-right:auto;background:transparent;border:0;color:var(--muted);padding:0}.toast button .icon{width:14px;height:14px}.mobile-overlay{display:none}.no-results{padding:25px;text-align:center;color:var(--muted);font-size:11px}.help-grid{display:grid;gap:12px}.help-item{display:flex;gap:10px;padding:12px;background:var(--field);border-radius:9px}.help-item .icon{color:var(--green);width:20px;height:20px}.help-item h3{font-size:11px}.help-item p{font-size:10px;color:var(--muted);margin-top:3px}.storage-detail{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-top:10px}.storage-detail span{color:var(--muted)}
+    .topbar{height:58px}.page-heading{padding:19px 0 17px}.eyebrow{font-size:9px;line-height:1.4;margin-bottom:5px}.page-heading h1{line-height:1.35}.page-heading p{font-size:10px;line-height:1.6;margin-top:4px}.kpi{padding:14px 16px 12px}.kpi-icon{width:30px;height:30px}.kpi-value{margin-top:7px;font-size:28px;line-height:1.2}.kpi-bottom{margin-top:7px;min-height:15px;line-height:1.4}.kpi-trend{bottom:16px}.progress-card{margin-top:14px;padding:13px 18px 11px}.progress-track{margin-top:12px}.progress-labels{margin-top:6px;line-height:1.4}.analytics-grid{margin-top:14px}.chart-card{padding:15px 17px 10px}.section-title{line-height:1.4}.section-subtitle{line-height:1.4}.chart-summary{margin-top:7px;line-height:1.3}.chart-summary strong{line-height:1.3}.chart-wrap{height:140px}.chart-metrics{margin-top:5px;padding-top:8px}.chart-metric{line-height:1.4}.category-card{padding:15px 17px 10px}.category-list{margin-top:10px;gap:8px}.category-name{line-height:1.3}.category-detail{line-height:1.3}.category-bar{margin-top:4px}.category-bottom{margin-top:9px;line-height:1.4}.badges-section{margin-top:15px}.badges-heading{margin-bottom:8px}.badge-card{padding:10px 11px}.badge-name{line-height:1.4}.badge-desc{line-height:1.4}.badge-status{line-height:1.4}.ledger-section{margin-top:18px}.ledger-header{margin-bottom:10px}.ledger-title{line-height:1.4}.ledger-subtitle{line-height:1.4}.filter-row{margin-bottom:10px}.filter-chip{padding:4px 10px}th{padding-top:10px;padding-bottom:10px}.workspace{width:100%;text-align:right}.badge-symbol .icon{overflow:visible}.category-row>span:nth-child(2){min-width:0}.category-profit{white-space:nowrap}.chart-tooltip{max-width:240px;white-space:normal;line-height:1.6}.chart-tooltip span{display:inline-block}.modal .modal-footer{position:sticky;bottom:0;z-index:2}.field input:disabled{opacity:.5}.field .input-with-unit{width:100%}.modal-footer .btn{flex-shrink:0}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes toastIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+    @media(min-width:1550px){.main{padding-right:38px;padding-left:38px}.kpi{padding:20px}.kpi-value{font-size:34px}.chart-wrap{height:195px}.badge-card{padding:16px}.badge-name{font-size:12px}.badge-desc{font-size:9px}.page-heading h1{font-size:29px}}
+    @media(max-width:1200px){:root{--sidebar-width:200px}.main{padding:0 20px 20px}.sidebar{padding-right:12px;padding-left:12px}.page-heading h1{font-size:21px}.heading-actions .btn{padding:8px 10px;font-size:10px}.kpi{padding:14px 13px}.kpi-value{font-size:25px}.kpi-trend{width:45px;left:12px}.kpi-label{font-size:10px}.badge-card{gap:7px;padding:11px 8px}.badge-symbol{width:32px;height:32px;border-radius:9px}.badge-symbol .icon{width:20px;height:20px}.badge-name{font-size:9px}.badge-desc{font-size:7px}.badge-status{font-size:7px}.analytics-grid{grid-template-columns:1.6fr 1fr}.category-card{padding:17px 13px 12px}.category-detail{font-size:7px}.progress-meta{gap:8px}.date-label{margin-left:5px}th,td{padding-right:9px;padding-left:9px}.trade-name{max-width:160px}.trade-note{max-width:160px}}
+    @media(max-width:1000px){:root{--sidebar-width:184px}.brand{padding:0 5px}.brand-name{font-size:23px}.workspace{padding:8px}.workspace-title{font-size:10px}.nav-btn{font-size:11px}.main{padding:0 16px 18px}.page-heading{align-items:flex-start}.page-heading h1{font-size:19px}.heading-actions{gap:5px}.heading-actions .btn{font-size:9px;padding:8px}.page-heading p{font-size:10px}.kpi-grid{gap:10px}.kpi{padding:12px 10px}.kpi-value{font-size:24px}.kpi-icon{width:28px;height:28px}.kpi-icon .icon{width:16px;height:16px}.kpi-top{gap:6px}.kpi-info{display:none}.kpi-trend{display:none}.kpi-bottom{font-size:8px}.badge-grid{gap:7px}.badge-card{flex-direction:column;text-align:center;gap:6px;padding:10px 5px}.badge-status{justify-content:center}.badge-desc{font-size:8px}.badge-name{font-size:10px}.badge-lock{left:5px;top:5px}.chart-card{padding:15px 13px 10px}.analytics-grid{gap:12px}.chart-metric{gap:5px}.chart-metric strong{font-size:10px}.chart-metric span{font-size:8px}.chart-metric+.chart-metric{padding-right:8px}.category-name{font-size:9px}.category-profit{font-size:10px}.category-row{gap:6px}.ledger-tools .search-box input{width:170px}.stale-note{font-size:8px}.filter-chip{padding:5px 8px;font-size:9px}}
+    @media(max-width:850px){:root{--sidebar-width:226px}.sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0)}.mobile-overlay.open{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:45;backdrop-filter:blur(2px)}.main{margin-right:0;padding:0 20px 20px}.menu-btn{display:inline-flex}.breadcrumbs{gap:7px}.topbar{height:58px}.page-heading{padding-top:21px}.page-heading h1{font-size:23px}.kpi-value{font-size:28px}.kpi{padding:15px}.kpi-label{font-size:11px}.kpi-icon{width:31px;height:31px}.kpi-bottom{font-size:9px}.analytics-grid{grid-template-columns:1.65fr 1fr}.badge-card{flex-direction:row;text-align:right;gap:8px}.badge-status{justify-content:flex-start}.badge-name{font-size:9px}.badge-desc{font-size:7px}.badge-symbol{width:30px;height:30px}.badge-symbol .icon{width:18px;height:18px}.badge-grid{gap:8px}.ledger-tools .search-box input{width:200px}.date-label{font-size:9px}.category-detail{font-size:8px}}
+    @media(max-width:650px){.main{padding:0 14px 18px}.topbar{height:56px}.breadcrumbs{font-size:10px}.breadcrumbs .crumb-root{display:none}.date-label{display:none}.topbar-actions{gap:6px}.avatar{width:29px;height:29px;font-size:11px}.icon-btn{width:30px;height:30px}.page-heading{flex-direction:column;gap:13px;padding:19px 0 17px}.page-heading h1{font-size:23px;letter-spacing:-.5px}.page-heading p{font-size:10px}.eyebrow{font-size:9px}.heading-actions{width:100%;gap:8px}.heading-actions .btn{flex:1;font-size:11px;min-height:38px}.kpi-grid{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:13px}.kpi-value{font-size:28px}.kpi-label{font-size:10px}.kpi-bottom{font-size:8px}.kpi-icon{width:29px;height:29px}.kpi-unit{font-size:9px}.progress-card{padding:13px;margin-top:12px}.progress-header{align-items:flex-start}.progress-title{font-size:10px;gap:6px;flex-wrap:wrap}.progress-title .icon{width:15px;height:15px}.phase-pill{font-size:8px}.progress-meta{flex-direction:column;align-items:flex-end;gap:6px}.protection-pill{font-size:8px}.progress-percent{font-size:17px}.progress-track{margin-top:12px}.progress-labels{font-size:8px}.analytics-grid{grid-template-columns:1fr;gap:12px;margin-top:12px}.chart-card{padding:15px}.chart-wrap{height:180px}.chart-metric span{font-size:9px}.chart-metric strong{font-size:12px}.category-card{padding:15px}.category-list{display:grid;grid-template-columns:1fr 1fr;gap:13px 16px}.category-name{font-size:10px}.category-detail{font-size:8px}.category-profit{font-size:10px}.category-row{grid-template-columns:26px 1fr auto;gap:6px}.category-icon{width:26px;height:26px}.category-bottom{margin-top:13px}.badges-section{margin-top:17px}.badge-grid{display:flex;overflow-x:auto;gap:9px;padding-bottom:5px;scrollbar-width:thin}.badge-card{min-width:135px;flex-direction:column;text-align:center;gap:7px;padding:12px 8px}.badge-status{justify-content:center}.badge-name{font-size:10px}.badge-desc{font-size:8px}.badge-symbol{width:34px;height:34px}.badge-symbol .icon{width:21px;height:21px}.badge-lock{left:7px;top:7px}.ledger-section{margin-top:17px}.ledger-header{flex-wrap:wrap;gap:10px}.ledger-title{font-size:13px}.ledger-tools{width:100%}.search-box{flex:1}.ledger-tools .search-box input{width:100%}.select{max-width:130px}.filter-row{align-items:flex-start;gap:5px}.filter-chips{gap:3px}.filter-chip{font-size:9px;padding:5px 8px}.stale-note{display:none}.table-scroll table{min-width:820px}.table-footer{font-size:8px;padding:10px}.data-footer{flex-direction:column;align-items:stretch;gap:13px}.data-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.data-actions .btn{font-size:10px;min-height:33px}.storage-badge{justify-content:center}.footer-note{font-size:7px;flex-direction:column;align-items:center;gap:4px}.modal-backdrop{padding:10px}.modal{max-height:94vh;border-radius:14px}.modal-header{padding:16px}.modal-body{padding:17px 16px}.modal-footer{padding:13px 16px}.modal-title{font-size:15px}.trade-form-layout{grid-template-columns:1fr}.image-panel{order:-1}.image-upload{min-height:120px;flex-direction:row;flex-wrap:wrap;gap:8px;padding:12px}.image-upload img{width:90px;height:90px}.image-upload .upload-icon{width:33px;height:33px}.image-upload p{font-size:9px}.image-upload small{display:none}.image-actions{flex-direction:column}.image-note{display:none}.form-grid{gap:12px}.field input,.field select,.field textarea{font-size:11px}.field label{font-size:10px}.toast-container{bottom:15px;left:15px}.story-preview{max-width:280px}.lightbox-details{gap:7px}.lightbox-details strong{font-size:12px}}
+    html{background:var(--bg)}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 430px at 92% -12%,rgba(52,214,160,.13),transparent 62%),radial-gradient(700px 380px at 2% 104%,rgba(105,169,255,.09),transparent 68%),repeating-linear-gradient(180deg,transparent 0 27px,rgba(142,155,173,.05) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(142,155,173,.04) 27px 28px)}[data-theme="light"] body:before{background:radial-gradient(900px 430px at 92% -12%,rgba(17,155,114,.08),transparent 62%),radial-gradient(700px 380px at 2% 104%,rgba(55,123,215,.06),transparent 68%),repeating-linear-gradient(180deg,transparent 0 27px,rgba(24,38,56,.035) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(24,38,56,.028) 27px 28px)}
+    .ticker{margin-top:13px;display:flex;align-items:center;gap:14px;height:44px;padding:0 15px;overflow:hidden}
+    .ticker-label{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:650;color:var(--green);flex-shrink:0;letter-spacing:.25px}
+    .ticker-label .status-dot{animation:blink 1.7s ease-in-out infinite}
+    .ticker-viewport{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+    .ticker-track{display:flex;gap:24px;width:max-content;animation:tickerMove 34s linear infinite}
+    .ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+    .ticker-item{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);white-space:nowrap}
+    .ticker-item i{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+    .ticker-item.green{color:var(--green)}.ticker-item.red{color:var(--red)}.ticker-item.blue{color:var(--blue)}.ticker-item.amber{color:var(--amber)}.ticker-item.purple{color:var(--purple)}
+    .ticker-item strong{color:var(--text);font-weight:600}
+    @keyframes blink{50%{opacity:.28}}@keyframes tickerMove{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    body.motion .reveal{opacity:0;transform:translateY(16px);transition-delay:calc(var(--d,0)*1ms)}
+    body.motion .reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .55s cubic-bezier(.22,.7,.28,1)}
+    .badge-card.unlocked:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(52,214,160,.13) 50%,transparent 58%);transform:translateX(-110%)}
+    .badge-card.unlocked:hover:before{animation:sheen 1s ease}
+    @keyframes sheen{to{transform:translateX(110%)}}
+    .progress-fill.milestone{animation:milestone 1.1s ease}
+    @keyframes milestone{0%,100%{box-shadow:0 0 15px rgba(52,214,160,.3)}40%{box-shadow:0 0 32px rgba(52,214,160,.75)}}
+    .status-pill{position:relative}.status-pill.stale-anim i{animation:blink 1.2s infinite}
+    @media(max-width:650px){.ticker{height:40px;padding:0 12px;gap:10px}.ticker-label{font-size:8px}.ticker-item{font-size:9px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V13m5 6V9m5 10V5m5 14V2M3 22h19"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-10M15 5h6v6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 2h8m-6-2h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3-.6 2.3-2 .9-2.1-.6-2 3.4 1.6 1.7v2.6L2.3 15l2 3.4 2.1-.6 2 .9L9 21h4l.6-2.3 2-.9 2.1.6 2-3.4-1.6-1.7v-2.6L19.7 9l-2-3.4-2.1.6-2-.9L13 3H9Z"/><circle cx="11" cy="12" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 13A9 9 0 0 1 11 3.2 9 9 0 1 0 20.8 13Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v13a2 2 0 0 0 2 2h15V8H6a3 3 0 0 1 0-6"/><path d="M20 12h-5v5h5"/><circle cx="16.5" cy="14.5" r=".5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10v9M3 8l9 5 9-5M7.5 5.5l9 5v4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m16 3 5 5-13 13H3v-5L16 3Zm-2 2 5 5M3 16l5 5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v14H3V7Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8l1-7Z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c1 6-4 6-3 10-2-1-3-3-3-3-4 5-3 12 5 13 8-1 10-8 6-13 0 3-2 4-2 4 2-5-3-11-3-11Z"/><path d="M12 15c-3 3-2 6 0 7 4-1 4-4 0-7Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 6 4 4 5-7 5 7 4-4-2 13H5L3 6Zm2 16h14"/></symbol>
+    <symbol id="i-electronics" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5M3 12h18"/></symbol>
+    <symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="m8 7 1-5h6l1 5m-8 10 1 5h6l1-5m-4-8v3l2 1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 2 3 3 3 3v16s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2v16M6 7l3 1m6 0 3-1M6 11l3 1m6 0 3-1"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4c0 4-8 4-8 0Z"/></symbol>
+    <symbol id="i-chair" viewBox="0 0 24 24"><path d="M6 12V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v7M4 10v7h16v-7M6 17v4m12-4v4M4 13h16"/></symbol>
+    <symbol id="i-service" viewBox="0 0 24 24"><path d="m14 6 4 4m-9 3 6-6 4 4-6 6-4-4ZM3 21l5-5m-5 0 5 5M14 3l7 7M3 3l5 5m-5 0 5-5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8a3 3 0 0 1 6 0c0 3-3 2-3 5m0 4v.1"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m3 3 18 18M8 8a12 12 0 0 1 13 1M3 9a15 15 0 0 1 2-1m3 5a7 7 0 0 1 8 0m-5 4a2 2 0 0 1 2 0M12 21h.1"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3m-6 7 6 3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3v.1"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 2v4m-2-2h4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+  </svg>
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <aside class="sidebar" id="sidebar" aria-label="التنقل الرئيسي">
+    <a class="brand" href="#overview" aria-label="تحدّي — الرئيسية"><span class="brand-mark"><svg class="icon"><use href="#i-chart"/></svg></span><div><div class="brand-name">تحدّي<span class="green">.</span></div><div class="brand-sub">صفقة صغيرة. فرصة كبيرة.</div></div></a>
+    <button class="workspace" id="workspace-btn" title="إعدادات مساحة العمل"><span class="workspace-avatar">م</span><span style="text-align:right"><span class="workspace-title">مساحتي التجارية</span><br><span class="workspace-sub">رحلتك تبدأ من هنا</span></span><svg class="icon"><use href="#i-down"/></svg></button>
+    <div class="nav-label">مساحة العمل</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-nav="overview"><svg class="icon"><use href="#i-grid"/></svg>نظرة عامة</button>
+      <button class="nav-btn" data-nav="ledger"><svg class="icon"><use href="#i-bag"/></svg>سجل الصفقات<span class="nav-count" id="nav-count">15</span></button>
+      <button class="nav-btn" data-nav="analytics"><svg class="icon"><use href="#i-trend"/></svg>التحليلات</button>
+      <button class="nav-btn" data-nav="achievements"><svg class="icon"><use href="#i-trophy"/></svg>الشارات والإنجازات</button>
+    </nav>
+    <div class="sidebar-divider"></div><div class="nav-label">إدارة البيانات</div>
+    <nav class="nav">
+      <button class="nav-btn" id="sidebar-backup"><svg class="icon"><use href="#i-database"/></svg>النسخ الاحتياطي</button>
+      <button class="nav-btn" id="sidebar-settings"><svg class="icon"><use href="#i-settings"/></svg>إعدادات التحدي</button>
+      <button class="nav-btn" id="sidebar-help"><svg class="icon"><use href="#i-help"/></svg>كيف يعمل التحدي؟</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="motivation"><svg class="growth-art" viewBox="0 0 140 90" aria-hidden="true"><defs><linearGradient id="plantG" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69edb9"/><stop offset="1" stop-color="#17976e"/></linearGradient></defs><ellipse cx="70" cy="80" rx="50" ry="6" fill="#34d6a0" opacity=".08"/><path d="M37 68V53h18v15m12 0V38h18v30m12 0V20h18v48" fill="#1b493e"/><path d="M37 53h18v5H37zm30-15h18v5H67zm30-18h18v5H97z" fill="#34d6a0"/><path d="M24 66c23-5 34-9 47-22 10-10 18-18 35-24" stroke="#34d6a0" stroke-width="2" fill="none"/><path d="m95 20 12-2-3 12" stroke="#34d6a0" stroke-width="2" fill="none"/><circle cx="47" cy="24" r="10" fill="url(#plantG)"/><path d="M47 19v10m3-8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-4" stroke="#0b3328" stroke-width="1.5" fill="none"/><circle cx="115" cy="48" r="3" fill="#a995ff"/><path d="M23 34v6m-3-3h6" stroke="#f3bd65" stroke-width="1.5"/></svg><h3>كل صفقة، خطوة أقرب.</h3><p>الاستمرارية تصنع الفرق.</p><button id="motivation-story">شارك إنجازك <svg class="icon sm"><use href="#i-arrow"/></svg></button></div>
+      <div class="offline-status"><span class="status-dot"></span><span id="save-status">محفوظ على جهازك</span><svg class="icon"><use href="#i-wifi-off"/></svg></div>
+    </div>
+  </aside>
+  <main class="main" id="overview">
+    <header class="topbar"><div class="breadcrumbs"><button class="icon-btn menu-btn" id="menu-btn" aria-label="فتح القائمة"><svg class="icon"><use href="#i-menu"/></svg></button><svg class="icon"><use href="#i-grid"/></svg><span class="crumb-root">مساحة العمل</span><span class="separator">/</span><strong id="breadcrumb-current">نظرة عامة</strong></div><div class="topbar-actions"><span class="date-label"><svg class="icon"><use href="#i-calendar"/></svg><span id="today-label"></span></span><button class="icon-btn" id="theme-btn" title="تبديل المظهر" aria-label="تبديل المظهر"><svg class="icon"><use href="#i-sun"/></svg></button><button class="icon-btn" id="settings-btn" title="إعدادات التحدي" aria-label="إعدادات التحدي"><svg class="icon"><use href="#i-settings"/></svg></button><button class="avatar" id="profile-btn" title="مساحتي التجارية" aria-label="مساحتي التجارية">م</button></div></header>
+    <section class="page-heading"><div><div class="eyebrow"><svg class="icon"><use href="#i-sparkles"/></svg>طموح كبير، يبدأ بخطوة صغيرة</div><h1 id="challenge-title">تحدي 100 درهم <span class="heading-arrow">←</span> <span class="heading-goal">100,000 درهم</span></h1><p>صفقة صغيرة اليوم، فرصة كبيرة غداً. تابع رحلتك خطوة بخطوة.</p></div><div class="heading-actions"><button class="btn" id="story-btn"><svg class="icon"><use href="#i-image"/></svg>بطاقة النتيجة</button><button class="btn btn-primary" id="add-trade-btn"><svg class="icon"><use href="#i-plus"/></svg>إضافة صفقة</button></div></section>
+    <section class="card ticker" id="ticker" aria-label="النشاط المباشر"><span class="ticker-label"><span class="status-dot"></span>نشاط مباشر</span><div class="ticker-viewport"><div class="ticker-track" id="ticker-inner"></div></div></section>
+    <section class="kpi-grid" id="kpi-grid" aria-label="المؤشرات الرئيسية">
+      <article class="card kpi reveal" style="--d:0"><div class="kpi-top"><span class="kpi-icon" style="background:var(--green-soft);color:var(--green)"><svg class="icon"><use href="#i-wallet"/></svg></span><span class="kpi-label">الرصيد المتاح</span><svg class="icon kpi-info"><use href="#i-info"/></svg></div><div class="kpi-value"><span class="num" id="cash-value">2,335</span><span class="kpi-unit currency">درهم</span></div><div class="kpi-bottom" id="cash-bottom"></div><svg class="kpi-trend" viewBox="0 0 65 28" aria-hidden="true"><path d="M1 24 12 19 22 22 34 12 43 15 55 5 64 2v26H1Z"/><polyline points="1,24 12,19 22,22 34,12 43,15 55,5 64,2"/></svg></article>
+      <article class="card kpi reveal" style="--d:80"><div class="kpi-top"><span class="kpi-icon" style="background:var(--blue-soft);color:var(--blue)"><svg class="icon"><use href="#i-box"/></svg></span><span class="kpi-label">قيمة المخزون المفتوح</span><svg class="icon kpi-info"><use href="#i-info"/></svg></div><div class="kpi-value"><span class="num" id="inventory-value">1,465</span><span class="kpi-unit currency">درهم</span></div><div class="kpi-bottom"><span class="blue" id="open-count">3 صفقات</span><span>بانتظار البيع</span></div></article>
+      <article class="card kpi reveal" style="--d:160"><div class="kpi-top"><span class="kpi-icon" style="background:var(--green-soft);color:var(--green)"><svg class="icon"><use href="#i-trend"/></svg></span><span class="kpi-label">صافي الربح / الخسارة</span><svg class="icon kpi-info"><use href="#i-info"/></svg></div><div class="kpi-value"><span class="num green" id="net-value">+3,700</span><span class="kpi-unit currency">درهم</span></div><div class="kpi-bottom"><span class="pill" id="roi-pill" style="background:var(--green-soft);color:var(--green)">+3,700%</span><span>على رأس المال</span></div></article>
+      <article class="card kpi reveal" style="--d:240"><div class="kpi-top"><span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple)"><svg class="icon"><use href="#i-target"/></svg></span><span class="kpi-label">نسبة النجاح</span><svg class="icon kpi-info"><use href="#i-info"/></svg></div><div class="kpi-value"><span class="num" id="win-value">83.3</span><span class="kpi-unit" style="font-size:20px;color:var(--text)">%</span></div><div class="kpi-bottom"><span class="purple" id="wins-count">10 صفقات رابحة</span><span id="sold-count">من 12 مباعة</span></div></article>
+    </section>
+    <section class="card progress-card reveal" style="--d:60" aria-label="التقدم نحو الهدف"><div class="progress-header"><div class="progress-title"><svg class="icon"><use href="#i-flag"/></svg><span>رحلتك نحو الهدف</span><span class="phase-pill" id="phase-label">الانطلاقة</span></div><div class="progress-meta"><span class="protection-pill" id="protection-pill"></span><span class="progress-percent"><span class="num" id="progress-value">3.70%</span><small>من الهدف</small></span></div></div><div class="progress-track" id="progress-track" role="progressbar" aria-label="التقدم نحو الهدف" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3.7"><div class="progress-fill" id="progress-fill" style="width:3.7%"></div></div><div class="progress-labels"><span><svg class="icon"><use href="#i-flag"/></svg><span id="progress-start">البداية: 100 درهم</span></span><span id="progress-total">إجمالي القيمة: 3,800 درهم</span><span><svg class="icon"><use href="#i-target"/></svg><span id="progress-goal">الهدف: 100,000 درهم</span></span></div></section>
+    <section class="analytics-grid reveal" id="analytics" aria-label="التحليلات">
+      <article class="card chart-card"><div class="section-heading"><div><h2 class="section-title"><svg class="icon"><use href="#i-trend"/></svg>تطور الرصيد</h2><p class="section-subtitle">كل صفقة مباعة، خطوة في رحلتك</p></div><div class="segmented" aria-label="فترة الرسم البياني"><button class="active" data-range="all">الكل</button><button data-range="30">30 يوم</button><button data-range="7">7 أيام</button></div></div><div class="chart-summary"><strong class="num" id="chart-total">3,800</strong><small class="currency">درهم</small><span class="chart-gain" id="chart-gain"><svg class="icon"><use href="#i-trend"/></svg>+3,700 درهم</span></div><div class="chart-wrap" id="chart-wrap"><canvas id="equity-chart" tabindex="0" role="img" aria-label="مخطط تطور الرصيد بعد كل صفقة مباعة. استخدم الأسهم للتنقل بين النقاط."></canvas><div class="chart-tooltip hidden" id="chart-tooltip"></div></div><div class="chart-metrics"><div class="chart-metric"><svg class="icon"><use href="#i-clock"/></svg><span>متوسط مدة البيع</span><strong id="avg-days">3.8 <small>أيام</small></strong></div><div class="chart-metric"><svg class="icon"><use href="#i-bolt"/></svg><span>متوسط الربح / يوم</span><strong class="green" id="avg-profit">+108 <small>درهم</small></strong></div></div></article>
+      <article class="card category-card"><div class="section-heading"><div><h2 class="section-title"><svg class="icon"><use href="#i-grid"/></svg>أداء التصنيفات</h2><p class="section-subtitle">اكتشف أين تصنع فرقاً</p></div><button class="text-btn" id="category-toggle">عرض الكل <svg class="icon"><use href="#i-chevron"/></svg></button></div><div class="category-list" id="category-list"></div><div class="category-bottom"><svg class="icon"><use href="#i-info"/></svg>الربح محسوب بعد خصم المصاريف الإضافية</div></article>
+    </section>
+    <section class="badges-section reveal" id="achievements"><div class="section-heading badges-heading"><h2 class="section-title"><svg class="icon" style="color:var(--amber)"><use href="#i-trophy"/></svg>شارات الرحلة <span class="badge-count" id="badge-count">4 / 5</span></h2><button class="text-btn" id="manage-badges"><svg class="icon"><use href="#i-settings"/></svg>إدارة الشارات</button></div><div class="badge-grid" id="badge-grid"></div></section>
+    <section class="ledger-section reveal" id="ledger"><div class="ledger-header"><div><h2 class="ledger-title">سجل الصفقات <span class="count" id="ledger-count">15 صفقة</span></h2><p class="ledger-subtitle">كل صفقة لها قصة. سجّلها، تعلّم منها، ثم انطلق.</p></div><div class="ledger-tools"><div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="trade-search" type="search" placeholder="ابحث عن سلعة أو ملاحظة..." aria-label="البحث في الصفقات"></div><select class="select" id="category-filter" aria-label="تصفية حسب التصنيف"><option value="all">كل التصنيفات</option></select></div></div><div class="filter-row"><div class="filter-chips" id="filter-chips"><button class="filter-chip active" data-filter="all">الكل <span class="filter-count" id="filter-all">15</span></button><button class="filter-chip" data-filter="open"><i class="filter-dot blue"></i>مفتوحة <span class="filter-count" id="filter-open">3</span></button><button class="filter-chip" data-filter="sold"><i class="filter-dot green"></i>مباعة <span class="filter-count" id="filter-sold">12</span></button><button class="filter-chip" data-filter="win">رابحة</button><button class="filter-chip" data-filter="loss">خاسرة</button><button class="filter-chip" data-filter="stale"><i class="filter-dot amber"></i>راكدة <span class="filter-count" id="filter-stale">1</span></button></div><span class="stale-note" id="stale-note"><svg class="icon"><use href="#i-alert"/></svg>صفقة واحدة تحتاج اهتمامك</span></div><div class="card table-card"><div class="table-scroll"><table><thead><tr><th>الصورة</th><th><button class="sort-btn" data-sort="date">التاريخ <svg class="icon"><use href="#i-down"/></svg></button></th><th>السلعة / الخدمة</th><th>الشراء</th><th>المصاريف</th><th>البيع</th><th><button class="sort-btn" data-sort="net">الصافي <svg class="icon"><use href="#i-down"/></svg></button></th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody id="ledger-body"></tbody></table></div><div class="table-footer"><span id="table-range">عرض 1–5 من 15 صفقة</span><div class="pagination" id="pagination"></div></div></div></section>
+    <footer class="data-footer"><div class="data-actions"><button class="btn" id="export-csv"><svg class="icon"><use href="#i-download"/></svg>تصدير CSV</button><button class="btn" id="export-json"><svg class="icon"><use href="#i-database"/></svg>حفظ نسخة JSON</button><button class="btn" id="import-json"><svg class="icon"><use href="#i-upload"/></svg>استيراد نسخة</button><button class="btn btn-ghost" id="reset-btn" style="color:var(--red)"><svg class="icon"><use href="#i-reset"/></svg>إعادة تعيين</button></div><div class="storage-badge"><svg class="icon"><use href="#i-shield"/></svg><span>تخزين محلي آمن</span><span>•</span><strong id="storage-size">0 KB</strong><span>•</span><span id="image-count">0 صور</span></div></footer>
+    <div class="footer-note"><span>بياناتك تبقى على جهازك. لا حسابات، لا خوادم، فقط أنت وتحدّيك.</span><button id="start-fresh">تبدأ بصفقات توضيحية — ابدأ من الصفر</button><span>تحدّي © <span id="footer-year">2026</span></span></div>
+  </main>
+  <div id="modal-root"></div><div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <script>
+  'use strict';
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const icon = (name, cls='') => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&#38;','<':'&#60;','>':'&#62;','"':'&#34;',"'":'&#39;'}[c]));
+  const num = (v, digits=2) => new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(Number(v)||0);
+  const signed = (v, digits=0) => (v>0?'+':v<0?'−':'')+num(Math.abs(v),digits);
+  const money = (v, digits=2) => num(v,digits)+' '+state.settings.currency;
+  const clamp = (v,min,max) => Math.min(max,Math.max(min,v));
+  const uid = () => 't-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+  const today = () => {const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const daysAgo = n => {const d=new Date();d.setDate(d.getDate()-n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+  const dateValue = d => {
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return 0;
+    const value = Date.parse(d+'T12:00:00');
+    if (Number.isNaN(value)) return 0;
+    const parsed = new Date(value);
+    const canonical = `${parsed.getFullYear()}-${String(parsed.getMonth()+1).padStart(2,'0')}-${String(parsed.getDate()).padStart(2,'0')}`;
+    return canonical === d ? value : 0;
+  };
+  const dayDiff = (a,b) => Math.max(0,Math.round((dateValue(b)-dateValue(a))/86400000));
+  const shortDate = d => dateValue(d) ? new Intl.DateTimeFormat('ar-MA',{day:'numeric',month:'short'}).format(new Date(d+'T12:00:00')).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)) : '—';
+  const longDate = d => dateValue(d) ? new Intl.DateTimeFormat('ar-MA',{day:'numeric',month:'long',year:'numeric'}).format(new Date(d+'T12:00:00')) : '—';
+  const categories = [
+    {name:'إلكترونيات',icon:'electronics',color:'blue',hex:'#69a9ff'},
+    {name:'إكسسوارات',icon:'watch',color:'purple',hex:'#aa93ff'},
+    {name:'كتب',icon:'book',color:'amber',hex:'#f3bd65'},
+    {name:'ملابس/أحذية',icon:'shirt',color:'red',hex:'#ff7f8a'},
+    {name:'أثاث/ترميم',icon:'chair',color:'green',hex:'#34d6a0'},
+    {name:'خدمات',icon:'service',color:'purple',hex:'#aa93ff'},
+    {name:'أخرى',icon:'box',color:'blue',hex:'#69a9ff'}
+  ];
+  const cat = name => categories.find(c=>c.name===name)||categories[6];
+  const cost = t => Number(t.buyPrice||0)+Number(t.expenses||0);
+  const net = t => t.status==='sold'?Number(t.sellPrice||0)-cost(t):0;
+  const isStale = t => t.status==='open'&&dayDiff(t.buyDate,today())>=state.settings.staleDays;
+  const badgeIcons = ['bolt','shield','fire','target','crown','trophy','sparkles','star'];
+  const badgeColors = ['green','blue','amber','purple','red'];
+  const defaultBadges = () => [
+    {id:'first',name:'أول تدويرة',description:'أول صفقة رابحة في رحلتك',type:'wins',target:1,icon:'bolt',color:'green',earnedAt:null},
+    {id:'capital',name:'حامي رأس المال',description:'تجاوز 200 درهم بإجمالي القيمة',type:'equity',target:200,icon:'shield',color:'blue',earnedAt:null},
+    {id:'streak',name:'سلسلة نارية',description:'10 صفقات رابحة متتالية',type:'streak',target:10,icon:'fire',color:'amber',earnedAt:null},
+    {id:'hunter',name:'صياد الهمزات',description:'ربح 100% في صفقة واحدة',type:'percent',target:100,icon:'target',color:'purple',earnedAt:null},
+    {id:'thousand',name:'نادي الألف',description:'اجعل إجمالي قيمتك 1,000 درهم',type:'equity',target:1000,icon:'crown',color:'amber',earnedAt:null}
+  ];
+  function productArt(category, variant=0){
+    const c=cat(category);const palettes={green:['#24473e','#16362f'],blue:['#29415b','#172a40'],purple:['#413459','#28213f'],amber:['#57472e','#332b22'],red:['#58373e','#33232b']};const p=palettes[c.color];
+    const art={
+      'إلكترونيات':variant%2===0?'<path d="M18 35h17l6-9h22l7 9h13v42H18Z" fill="#343e4b" stroke="#738598" stroke-width="2"/><rect x="22" y="39" width="56" height="31" rx="5" fill="#18232e"/><circle cx="52" cy="54" r="20" fill="#121b25" stroke="#8b9ba8" stroke-width="4"/><circle cx="52" cy="54" r="13" fill="#24445b" stroke="#506e84" stroke-width="3"/><circle cx="52" cy="54" r="7" fill="#13263b"/><circle cx="48" cy="49" r="3" fill="#8ac7e6" opacity=".8"/><rect x="25" y="42" width="9" height="5" rx="2" fill="#f3bd65"/><rect x="71" y="41" width="7" height="4" rx="2" fill="#8b9ba8"/>':'<path d="M24 58V41a26 26 0 0 1 52 0v17" fill="none" stroke="#8496aa" stroke-width="8"/><path d="M28 52V40a22 22 0 0 1 44 0v12" fill="none" stroke="#253448" stroke-width="8"/><rect x="18" y="47" width="18" height="29" rx="8" fill="#172432" stroke="#53677f" stroke-width="3"/><rect x="64" y="47" width="18" height="29" rx="8" fill="#172432" stroke="#53677f" stroke-width="3"/><path d="M25 52v18m50-18v18" stroke="#93a7bf" stroke-width="2"/>',
+      'أكسسوارات':'<path d="M38 11h24l4 23H34Z" fill="#18202c"/><path d="M34 66h32l-4 23H38Z" fill="#18202c"/><circle cx="50" cy="50" r="24" fill="#d8ad66"/><circle cx="50" cy="50" r="20" fill="#172330"/><circle cx="50" cy="50" r="16" fill="#233547"/><path d="M50 35v15l9 6" stroke="#eed399" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="2" fill="#eed399"/><path d="M50 32v3m18 15h-3M50 68v-3M32 50h3" stroke="#eed399" stroke-width="2"/>',
+      'إكسسوارات':'<path d="M38 11h24l4 23H34Z" fill="#18202c"/><path d="M34 66h32l-4 23H38Z" fill="#18202c"/><circle cx="50" cy="50" r="24" fill="#d8ad66"/><circle cx="50" cy="50" r="20" fill="#172330"/><circle cx="50" cy="50" r="16" fill="#233547"/><path d="M50 35v15l9 6" stroke="#eed399" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="50" r="2" fill="#eed399"/><path d="M50 32v3m18 15h-3M50 68v-3M32 50h3" stroke="#eed399" stroke-width="2"/>',
+      'كتب':'<path d="m19 61 58-8 8 13-58 8Z" fill="#d7b77b"/><path d="m19 61 58-8v8l-58 8Z" fill="#9b6a3b"/><path d="m21 47 58-7 5 13-58 8Z" fill="#f0e4c9"/><path d="m21 47 58-7v8l-58 8Z" fill="#568b7e"/><path d="m19 33 60-6 4 15-60 7Z" fill="#e9d8b7"/><path d="m19 33 60-6v8l-60 7Z" fill="#b96353"/><path d="m32 28 5 12m14-15 5 12" stroke="#eac37d" stroke-width="3"/>',
+      'ملابس/أحذية':'<path d="M19 62c8-3 12-12 16-25l17 5 8 12 22 8c8 3 9 13 0 16H22c-13 0-15-11-3-16Z" fill="#e4e8e9" stroke="#9ba8b3" stroke-width="2"/><path d="M12 70h77v8H18c-7 0-9-4-6-8Z" fill="#c3cbd3"/><path d="m39 44 15 8m-20-1 15 8m-19-1 13 7" stroke="#647286" stroke-width="3"/><path d="m60 56 9 7 13 3" stroke="#e78064" stroke-width="5" fill="none"/><path d="m23 62 13-9" stroke="#7c8e9e" stroke-width="3"/>',
+      'أثاث/ترميم':'<path d="M28 20h44v32H28Z" fill="#af8055" stroke="#d3ad7a" stroke-width="3"/><rect x="32" y="24" width="36" height="23" rx="5" fill="#608477"/><path d="M25 51h50v12H25Z" fill="#bd8f63" stroke="#d3ad7a" stroke-width="2"/><path d="M30 63 25 85m45-22 5 22M22 50v12m56-12v12" stroke="#d3ad7a" stroke-width="5"/><path d="M28 53h44" stroke="#7b5537" stroke-width="3"/>',
+      'خدمات':'<rect x="17" y="23" width="66" height="44" rx="4" fill="#293b51" stroke="#8193ab" stroke-width="2"/><rect x="22" y="28" width="56" height="33" rx="2" fill="#142436"/><path d="M28 53V43h8v10m8 0V36h8v17m8 0V31h8v22" fill="#34d6a0"/><path d="M12 70h76l-7 7H19Z" fill="#8193ab"/>',
+      'أخرى':'<path d="m18 34 32-17 32 17v36L50 88 18 70Z" fill="#b38455" stroke="#d8ab78" stroke-width="2"/><path d="m18 34 32 18 32-18M50 52v36M34 25l32 18v16" stroke="#e4bc88" stroke-width="3" fill="none"/>'
+    };
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="${p[0]}"/><stop offset="1" stop-color="${p[1]}"/></linearGradient></defs><rect width="100" height="100" rx="15" fill="url(#b)"/><ellipse cx="50" cy="82" rx="31" ry="5" fill="#000" opacity=".18"/>${art[category]||art['أخرى']}</svg>`;
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
+  function seedState(){
+    const raw=[
+      ['مجموعة كتب التنمية الذاتية','كتب',100,0,230,65,62,'3 كتب بحالة ممتازة، بيعت كمجموعة.'],
+      ['ساعة ذكية مستعملة','إكسسوارات',180,15,320,57,54,'تنظيف وإعادة ضبط المصنع قبل البيع.'],
+      ['سماعات بلوتوث Sony','إلكترونيات',280,20,520,49,46,'اختبار الصوت والبطارية، مع صندوق أصلي.'],
+      ['حذاء Nike Air مستعمل','ملابس/أحذية',400,30,790,42,39,'تنظيف احترافي وصور واضحة رفعت القيمة.'],
+      ['كرسي مكتب بعد الترميم','أثاث/ترميم',600,70,1250,35,31,'تنجيد جديد وطلاء خشب. الترميم يستحق.'],
+      ['لوحة مفاتيح ميكانيكية','إلكترونيات',850,40,1450,29,25,'منتج مطلوب، البيع خلال 4 أيام.'],
+      ['تصميم هوية لمقهى محلي','خدمات',150,0,650,23,21,'شعار وبطاقات وقائمة. مهارة تدر ربحاً.'],
+      ['مجموعة روايات عربية','كتب',320,20,580,20,17,'تجميع إصدارات نادرة لزيادة القيمة.'],
+      ['حقيبة جلدية','إكسسوارات',450,20,390,16,13,'السعر كان مرتفعاً، تعلمت أن أتحقق من الطلب.'],
+      ['كاميرا ويب Logitech','إلكترونيات',500,35,1050,12,9,'وصف دقيق وتجربة مباشرة مع المشتري.'],
+      ['طاولة جانبية خشبية','أثاث/ترميم',700,60,1400,10,7,'صنفرة وتلميع، صور بإضاءة طبيعية.'],
+      ['جاكيت شتوي','ملابس/أحذية',320,20,250,8,5,'الموسم غير مناسب، البيع بخسارة صغيرة.'],
+      ['كاميرا Canon EOS 2000D','إلكترونيات',650,25,0,3,null,'حالة ممتازة، عدسة 18–55 ملم. جاهزة للبيع.'],
+      ['كرسي استرخاء خشبي','أثاث/ترميم',480,60,0,6,null,'تم التنجيد والتنظيف، يحتاج صوراً أفضل.'],
+      ['حذاء Adidas Originals','ملابس/أحذية',230,20,0,21,null,'مقاس 42، جديد مع العلبة. خفّض السعر قليلاً.']
+    ];
+    return {version:1,settings:{initial:100,goal:100000,currency:'درهم',staleDays:14,protect:true,protected:100},theme:'dark',badges:defaultBadges(),trades:raw.map((r,i)=>({id:'seed-'+String(i+1).padStart(2,'0'),name:r[0],category:r[1],buyPrice:r[2],expenses:r[3],sellPrice:r[4],buyDate:daysAgo(r[5]),sellDate:r[6]===null?'':daysAgo(r[6]),status:r[6]===null?'open':'sold',notes:r[7],rating:r[6]===null?0:i%3+3,image:productArt(r[1],i),createdAt:new Date().toISOString()})),seeded:true,updatedAt:new Date().toISOString()};
+  }
+  let state=seedState();let metrics;let db=null;let dbReady;let touched=false;let lastFocus=null;let chartRange='all';let chartPoints=[];let chartGeometry=null;let chartHover=-1;let showAllCategories=false;let tradeDraft=null;let badgeDraft=null;let sortField='default';let sortDirection=-1;let installPrompt=null;
+  const ui={search:'',filter:'all',category:'all',page:1,pageSize:5};
+  const DB_NAME='tahaddi-trade-challenge';const DB_STORE='workspace';const STORAGE_KEY='tahaddi-workspace-v1';
+  function calculate(trades=state.trades){
+    const sold=trades.filter(t=>t.status==='sold').sort((a,b)=>dateValue(a.sellDate)-dateValue(b.sellDate)||a.id.localeCompare(b.id));
+    const open=trades.filter(t=>t.status==='open');const inventory=open.reduce((s,t)=>s+cost(t),0);const totalCost=trades.reduce((s,t)=>s+cost(t),0);const revenue=sold.reduce((s,t)=>s+Number(t.sellPrice||0),0);const cash=state.settings.initial+revenue-totalCost;const profit=sold.reduce((s,t)=>s+net(t),0);const total=cash+inventory;const wins=sold.filter(t=>net(t)>0).length;const losses=sold.filter(t=>net(t)<0).length;let streak=0,bestStreak=0;for(const t of sold){streak=net(t)>0?streak+1:0;bestStreak=Math.max(bestStreak,streak);}const days=sold.reduce((s,t)=>s+dayDiff(t.buyDate,t.sellDate),0);const avgDays=sold.length?days/sold.length:0;const daily=sold.length?sold.reduce((s,t)=>s+net(t)/Math.max(1,dayDiff(t.buyDate,t.sellDate)),0)/sold.length:0;const bestPercent=sold.reduce((m,t)=>Math.max(m,cost(t)>0?net(t)/cost(t)*100:net(t)>0?100:0),0);const progress=state.settings.goal>state.settings.initial?(total-state.settings.initial)/(state.settings.goal-state.settings.initial)*100:total>=state.settings.goal?100:0;return {cash,inventory,total,profit,roi:state.settings.initial>0?profit/state.settings.initial*100:0,open:open.length,sold:sold.length,wins,losses,winRate:sold.length?wins/sold.length*100:0,bestStreak,streak,avgDays,daily,bestPercent,progress:clamp(progress,0,100),stale:open.filter(isStale).length,spendable:Math.max(0,cash-(state.settings.protect?state.settings.protected:0))};
+  }
+  function phase(){const p=metrics.progress;return p>=100?'تحقيق الهدف':p>=60?'التوسع الكبير':p>=30?'النظام والتكرار':p>=10?'الترميم والتنويع':'الانطلاقة';}
+  function badgeValue(b){switch(b.type){case 'equity':return metrics.total;case 'wins':return metrics.wins;case 'streak':return metrics.bestStreak;case 'percent':return metrics.bestPercent;default:return 0;}}
+  function badgeCondition(b){if(b.type==='equity')return `الوصول إلى ${num(b.target)} ${state.settings.currency}`;if(b.type==='wins')return `${num(b.target)} صفقة رابحة`;if(b.type==='streak')return `${num(b.target)} أرباح متتالية`;return `ربح ${num(b.target)}% في صفقة واحدة`;}
+  function evaluateBadges(notify=false){let newly=[];for(const b of state.badges){if(!b.earnedAt&&badgeValue(b)>=b.target){b.earnedAt=new Date().toISOString();newly.push(b);}}if(notify)newly.forEach((b,i)=>setTimeout(()=>showToast(`شارة جديدة: ${b.name} — أحسنت!`, 'success',5500),i*450));return newly;}
+  function renderAll(){metrics=calculate();evaluateBadges(false);renderHeader();renderKPIs();renderProgress();renderTicker();renderChart();renderCategories();renderBadges();renderLedger();renderStorage();}
+  function renderHeader(){const s=state.settings;$('#challenge-title').innerHTML=`تحدي <span class="num">${num(s.initial)}</span> ${esc(s.currency)} <span class="heading-arrow">←</span> <span class="heading-goal"><span class="num">${num(s.goal)}</span> ${esc(s.currency)}</span>`;document.title=`تحدّي — من ${num(s.initial)} إلى ${num(s.goal)} ${s.currency}`;$$('.currency').forEach(el=>el.textContent=s.currency);$('#today-label').textContent=new Intl.DateTimeFormat('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());$('#footer-year').textContent=new Date().getFullYear();$('#nav-count').textContent=state.trades.length;$('#start-fresh').classList.toggle('hidden',!state.seeded);document.documentElement.dataset.theme=state.theme;$('#theme-btn').innerHTML=icon(state.theme==='dark'?'sun':'moon');$('#theme-btn').setAttribute('aria-label',state.theme==='dark'?'تفعيل المظهر الفاتح':'تفعيل المظهر الداكن');$('meta[name="theme-color"]').content=state.theme==='dark'?'#0d141e':'#f3f6fa';updateManifest();}
+  function renderKPIs() {
+    const m = metrics;
+    $('#cash-value').className = 'num '+(m.cash<0?'red':'');
+    $('#net-value').className = 'num '+(m.profit<0?'red':'green');
+    animateNumber($('#cash-value'),m.cash,0,value=>num(value,0));
+    animateNumber($('#inventory-value'),m.inventory,0,value=>num(value,0));
+    animateNumber($('#net-value'),m.profit,0,value=>signed(value,0));
+    animateNumber($('#win-value'),m.winRate,1,value=>num(value,1));
+    $('#open-count').textContent = m.open+' صفقات';
+    $('#roi-pill').textContent = signed(m.roi,1)+'%';
+    $('#roi-pill').style.color = m.roi<0?'var(--red)':'var(--green)';
+    $('#roi-pill').style.background = m.roi<0?'var(--red-soft)':'var(--green-soft)';
+    $('#wins-count').textContent = m.wins+' صفقات رابحة';
+    $('#sold-count').textContent = 'من '+m.sold+' مباعة';
+    $('#cash-bottom').innerHTML = state.settings.protect
+      ? `${icon('shield')}<span class="${m.cash<state.settings.protected?'amber':'green'}">${num(m.spendable)} متاح للصرف</span><span>• ${num(state.settings.protected)} محمي</span>`
+      : `${icon('check-circle')}<span class="green">متاح للاستثمار الفوري</span>`;
+  }
+  function renderProgress() {
+    const s = state.settings;
+    $('#phase-label').textContent = phase();
+    $('#progress-value').textContent = num(metrics.progress,2)+'%';
+    const fill = $('#progress-fill');
+    const previous = fill.dataset.value===undefined ? NaN : Number(fill.dataset.value);
+    fill.dataset.value = metrics.progress;
+    fill.style.width = metrics.progress+'%';
+    if (Number.isFinite(previous) && metrics.progress>previous && !reduceMotion()) {
+      fill.classList.remove('milestone'); void fill.offsetWidth; fill.classList.add('milestone');
+      setTimeout(()=>fill.classList.remove('milestone'),1200);
+    }
+    $('#progress-track').setAttribute('aria-valuenow',metrics.progress.toFixed(2));
+    $('#progress-start').textContent = 'البداية: '+money(s.initial);
+    $('#progress-goal').textContent = 'الهدف: '+money(s.goal);
+    $('#progress-total').textContent = 'إجمالي القيمة: '+money(metrics.total);
+    const breached = metrics.cash < s.protected;
+    $('#protection-pill').style.color = breached?'var(--amber)':'var(--green)';
+    $('#protection-pill').innerHTML = s.protect
+      ? `${icon(breached?'alert':'shield')}${breached?'تنبيه: أقل من المحمي':'رأس المال محمي'}: ${num(s.protected)} ${esc(s.currency)}`
+      : '';
+  }
+  function renderCategories(){const list=categories.map(c=>{const trades=state.trades.filter(t=>t.category===c.name&&t.status==='sold');return {...c,profit:trades.reduce((s,t)=>s+net(t),0),count:trades.length,wins:trades.filter(t=>net(t)>0).length};}).filter(c=>c.count).sort((a,b)=>b.profit-a.profit);const max=Math.max(1,...list.map(c=>Math.abs(c.profit)));const visible=showAllCategories?list:list.slice(0,4);$('#category-list').innerHTML=visible.length?visible.map(c=>`<button class="category-row" data-category="${esc(c.name)}" title="عرض صفقات ${esc(c.name)}"><span class="category-icon" style="color:var(--${c.color});background:var(--${c.color}-soft)">${icon(c.icon)}</span><span><span class="category-name">${esc(c.name)}</span><span class="category-detail" style="display:block">${c.count} صفقات • نجاح ${num(c.wins/c.count*100,0)}%</span><span class="category-bar"><span style="width:${Math.abs(c.profit)/max*100}%;background:var(--${c.profit<0?'red':c.color})"></span></span></span><span class="category-profit ${c.profit<0?'red':'green'}"><bdi>${signed(c.profit)}</bdi></span></button>`).join(''):'<div class="no-results">ستظهر نتائج التصنيفات بعد أول عملية بيع.</div>';$('#category-toggle').innerHTML=(showAllCategories?'عرض أقل':'عرض الكل')+icon('chevron');$('#category-toggle').classList.toggle('hidden',list.length<=4);}
+  function renderBadges(){const unlocked=state.badges.filter(b=>b.earnedAt).length;$('#badge-count').textContent=`${unlocked} / ${state.badges.length}`;$('#badge-grid').innerHTML=state.badges.length?state.badges.map(b=>`<button class="badge-card ${b.earnedAt?'unlocked':'locked'}" data-badge="${esc(b.id)}"><span class="badge-symbol" style="color:var(--${b.color});background:var(--${b.color}-soft)">${icon(b.icon)}</span><span><span class="badge-name">${esc(b.name)}</span><span class="badge-desc" style="display:block">${esc(b.description||badgeCondition(b))}</span><span class="badge-status">${b.earnedAt?icon('check-circle')+'مفتوحة':`${num(badgeValue(b),0)} / ${num(b.target)} ${b.type==='percent'?'%':''}`}</span></span>${b.earnedAt?'':icon('lock','badge-lock')}</button>`).join(''):'<button class="badge-card" id="empty-badge-add">'+icon('plus')+' أضف شارتك الأولى</button>';}
+  function getFiltered(){let list=state.trades.filter(t=>{const term=ui.search.trim().toLocaleLowerCase('ar');if(term&&!`${t.name} ${t.category} ${t.notes}`.toLocaleLowerCase('ar').includes(term))return false;if(ui.category!=='all'&&t.category!==ui.category)return false;if(ui.filter==='open'&&t.status!=='open')return false;if(ui.filter==='sold'&&t.status!=='sold')return false;if(ui.filter==='win'&&(t.status!=='sold'||net(t)<=0))return false;if(ui.filter==='loss'&&(t.status!=='sold'||net(t)>=0))return false;if(ui.filter==='stale'&&!isStale(t))return false;return true;});list.sort((a,b)=>{if(sortField==='net')return (net(a)-net(b))*sortDirection;if(sortField==='date')return (dateValue(a.buyDate)-dateValue(b.buyDate))*sortDirection;return (a.status==='open'?0:1)-(b.status==='open'?0:1)||dateValue(b.buyDate)-dateValue(a.buyDate);});return list;}
+  function renderLedger(){const list=getFiltered();const pages=Math.max(1,Math.ceil(list.length/ui.pageSize));ui.page=clamp(ui.page,1,pages);const start=(ui.page-1)*ui.pageSize;const rows=list.slice(start,start+ui.pageSize);$('#ledger-count').textContent=state.trades.length+' صفقة';$('#filter-all').textContent=state.trades.length;$('#filter-open').textContent=metrics.open;$('#filter-sold').textContent=metrics.sold;$('#filter-stale').textContent=metrics.stale;$('#stale-note').innerHTML=metrics.stale?`${icon('alert')}${metrics.stale===1?'صفقة واحدة تحتاج اهتمامك':metrics.stale+' صفقات تحتاج اهتمامك'}`:'';$$('.filter-chip').forEach(b=>b.classList.toggle('active',b.dataset.filter===ui.filter));$('#category-filter').value=ui.category;$('#ledger-body').innerHTML=rows.length?rows.map(t=>{const c=cat(t.category);const stale=isStale(t);const status=stale?'stale':t.status;return `<tr><td><button class="thumb-btn" data-action="image" data-id="${esc(t.id)}" title="تكبير صورة ${esc(t.name)}"><img src="${esc(t.image||productArt(t.category))}" alt="${esc(t.name)}" loading="lazy"></button></td><td class="date-cell"><span class="num">${shortDate(t.buyDate)}</span><small>${new Date(t.buyDate+'T12:00:00').getFullYear()}</small></td><td><div class="trade-name" title="${esc(t.name)}">${esc(t.name)}</div><div class="trade-category"><i style="background:var(--${c.color})"></i>${esc(t.category)}</div><div class="trade-note" title="${esc(t.notes)}">${esc(t.notes||'لا توجد ملاحظات')}</div></td><td><span class="amount num">${num(t.buyPrice)}</span></td><td class="muted"><span class="num">${num(t.expenses)}</span></td><td><span class="amount num ${t.status==='sold'?'':'muted'}">${t.status==='sold'?num(t.sellPrice):'—'}</span></td><td><span class="amount num ${t.status==='sold'?(net(t)<0?'red':net(t)>0?'green':'muted'):'muted'}">${t.status==='sold'?signed(net(t)):'—'}</span>${t.status==='sold'?`<small style="display:block;font-size:8px;color:var(--muted)">${signed(cost(t)?net(t)/cost(t)*100:0,1)}%</small>`:''}</td><td><span class="status-pill status-${status}"><i></i>${stale?'راكدة':t.status==='open'?'مفتوحة':'مباعة'}</span>${stale?`<small style="display:block;color:var(--amber);font-size:8px;margin-top:3px">${dayDiff(t.buyDate,today())} يوماً</small>`:''}</td><td><div class="row-actions">${t.status==='open'?`<button class="row-action sell" data-action="sell" data-id="${esc(t.id)}" title="بيع سريع" aria-label="بيع ${esc(t.name)}">${icon('check')}</button>`:`<button class="row-action" data-action="image" data-id="${esc(t.id)}" title="تفاصيل الصفقة" aria-label="تفاصيل ${esc(t.name)}">${icon('eye')}</button>`}<button class="row-action" data-action="edit" data-id="${esc(t.id)}" title="تعديل الصفقة" aria-label="تعديل ${esc(t.name)}">${icon('edit')}</button><button class="row-action delete" data-action="delete" data-id="${esc(t.id)}" title="حذف الصفقة" aria-label="حذف ${esc(t.name)}">${icon('trash')}</button></div></td></tr>`;}).join(''):`<tr><td colspan="9"><div class="empty-state">${icon(ui.search?'search':'bag')}<h3>${ui.search||ui.filter!=='all'||ui.category!=='all'?'لا توجد صفقات مطابقة':'رحلتك تبدأ بصفقة واحدة'}</h3><p>${ui.search||ui.filter!=='all'||ui.category!=='all'?'جرّب كلمة بحث أخرى أو غيّر الفلاتر.':'أضف أول سلعة أو خدمة، وابدأ في بناء تحدّيك.'}</p><button class="btn btn-primary btn-sm" id="empty-action">${ui.search||ui.filter!=='all'||ui.category!=='all'?'مسح الفلاتر':'+ إضافة أول صفقة'}</button></div></td></tr>`;$('#table-range').textContent=list.length?`عرض ${start+1}–${Math.min(start+ui.pageSize,list.length)} من ${list.length} صفقة`:'0 صفقة';$('#pagination').innerHTML=`<button class="page-btn" data-page="${ui.page-1}" ${ui.page===1?'disabled':''} aria-label="الصفحة السابقة">${icon('chevron')}</button>${Array.from({length:pages},(_,i)=>i+1).filter(p=>pages<=6||p===1||p===pages||Math.abs(p-ui.page)<=1).map(p=>`<button class="page-btn ${p===ui.page?'active':''}" data-page="${p}">${p}</button>`).join('')}<button class="page-btn" data-page="${ui.page+1}" ${ui.page===pages?'disabled':''} aria-label="الصفحة التالية">${icon('chevron','flip')}</button>`;$('.page-btn .flip')?.setAttribute('style','transform:rotate(180deg)');}
+  function renderStorage(){const size=new Blob([JSON.stringify(state)]).size;const images=state.trades.filter(t=>t.image).length;$('#storage-size').textContent=size<1024?size+' B':size<1048576?(size/1024).toFixed(1)+' KB':(size/1048576).toFixed(2)+' MB';$('#image-count').textContent=images+' صور';$('#save-status').textContent=db?'محفوظ على جهازك':'حفظ محلي نشط';}
+  function getChartData(){let running=state.settings.initial;const all=[{date:state.trades.length?state.trades.reduce((m,t)=>t.buyDate<m?t.buyDate:m,today()):today(),value:running,name:'رأس مال البداية',start:true}];const sold=state.trades.filter(t=>t.status==='sold').sort((a,b)=>dateValue(a.sellDate)-dateValue(b.sellDate)||a.id.localeCompare(b.id));for(const t of sold){running+=net(t);all.push({date:t.sellDate,value:running,name:t.name,profit:net(t)});}if(chartRange==='all')return all;const cutoff=daysAgo(Number(chartRange));const recent=all.filter(p=>p.date>=cutoff);const previous=all.filter(p=>p.date<cutoff).pop();return previous?[{...previous,date:cutoff,start:true},...recent]:recent.length?recent:[{date:cutoff,value:running,name:'الرصيد الحالي',start:true},{date:today(),value:running,name:'الرصيد الحالي'}];}
+  function renderChart(){const canvas=$('#equity-chart');if(!canvas)return;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const w=rect.width,h=rect.height;const pad={l:9,r:47,t:15,b:27};const pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;const data=getChartData();const vals=data.map(p=>p.value);let min=Math.min(0,...vals);let max=Math.max(100,...vals);const rawStep=(max-min)/4;const magnitude=Math.pow(10,Math.floor(Math.log10(rawStep||1)));const step=Math.ceil(rawStep/magnitude)*magnitude;max=Math.ceil(max/step)*step;min=Math.floor(min/step)*step;const x=i=>pad.l+(data.length===1?pw/2:i/(data.length-1)*pw);const y=v=>pad.t+(max-v)/(max-min||1)*ph;const styles=getComputedStyle(document.documentElement);const muted=styles.getPropertyValue('--muted').trim();const border=styles.getPropertyValue('--border').trim();const green=styles.getPropertyValue('--green').trim();ctx.clearRect(0,0,w,h);ctx.font='9px Tahoma, Arial';ctx.textAlign='right';ctx.textBaseline='middle';for(let i=0;i<=4;i++){const v=min+(max-min)*i/4;const yy=y(v);ctx.strokeStyle=border;ctx.lineWidth=.7;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r+3,yy);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=muted;ctx.fillText(v>=1000?num(v/1000,1)+'k':num(v,0),w-2,yy);}const pts=data.map((p,i)=>({x:x(i),y:y(p.value),...p}));chartPoints=pts;chartGeometry={w,h,pad};if(pts.length){const gradient=ctx.createLinearGradient(0,pad.t,0,h-pad.b);gradient.addColorStop(0,state.theme==='dark'?'rgba(52,214,160,.22)':'rgba(17,155,114,.16)');gradient.addColorStop(1,'rgba(52,214,160,0)');ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++){const prev=pts[i-1],p=pts[i];const mid=(prev.x+p.x)/2;ctx.bezierCurveTo(mid,prev.y,mid,p.y,p.x,p.y);}ctx.lineTo(pts[pts.length-1].x,h-pad.b);ctx.lineTo(pts[0].x,h-pad.b);ctx.closePath();ctx.fillStyle=gradient;ctx.fill();ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(let i=1;i<pts.length;i++){const prev=pts[i-1],p=pts[i];const mid=(prev.x+p.x)/2;ctx.bezierCurveTo(mid,prev.y,mid,p.y,p.x,p.y);}ctx.strokeStyle=green;ctx.lineWidth=2.5;ctx.lineCap='round';ctx.stroke();const last=pts[pts.length-1];ctx.beginPath();ctx.arc(last.x,last.y,6,0,Math.PI*2);ctx.fillStyle=state.theme==='dark'?'rgba(52,214,160,.18)':'rgba(17,155,114,.15)';ctx.fill();ctx.beginPath();ctx.arc(last.x,last.y,3,0,Math.PI*2);ctx.fillStyle=green;ctx.fill();ctx.textAlign='center';ctx.fillStyle=muted;ctx.font='8px Tahoma, Arial';const ticks=Math.min(6,pts.length);const indices=[...new Set(Array.from({length:ticks},(_,i)=>Math.round(i*(pts.length-1)/Math.max(1,ticks-1))))];indices.forEach(i=>{ctx.fillText(shortDate(pts[i].date),pts[i].x,h-8);});if(chartHover>=0&&chartHover<pts.length){const p=pts[chartHover];ctx.setLineDash([3,4]);ctx.strokeStyle=muted;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x,pad.t);ctx.lineTo(p.x,h-pad.b);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.arc(p.x,p.y,5,0,Math.PI*2);ctx.fillStyle=green;ctx.fill();ctx.strokeStyle=styles.getPropertyValue('--card').trim();ctx.lineWidth=3;ctx.stroke();}if(data.length===1){ctx.textAlign='center';ctx.fillStyle=muted;ctx.font='10px Tahoma, Arial';ctx.fillText('ستظهر رحلتك هنا بعد أول عملية بيع',w/2,h/2);}}
+    $('#chart-total').textContent=num(metrics.total);$('#chart-gain').innerHTML=icon('trend')+signed(metrics.profit)+' '+esc(state.settings.currency);$('#chart-gain').style.color=metrics.profit<0?'var(--red)':'var(--green)';$('#avg-days').innerHTML=num(metrics.avgDays,1)+' <small>أيام</small>';$('#avg-profit').innerHTML=signed(metrics.daily,1)+' <small>'+esc(state.settings.currency)+'</small>';}
+  function showChartTooltip(e){if(!chartPoints.length)return;const rect=$('#equity-chart').getBoundingClientRect();const x=e.clientX-rect.left;let idx=0;let distance=Infinity;chartPoints.forEach((p,i)=>{if(Math.abs(p.x-x)<distance){distance=Math.abs(p.x-x);idx=i;}});chartHover=idx;const p=chartPoints[idx];const tip=$('#chart-tooltip');tip.innerHTML=`<strong>${money(p.value)}</strong><span>${esc(p.name)}</span><br><span>${longDate(p.date)}</span>`;tip.classList.remove('hidden');tip.style.left=clamp(p.x,85,rect.width-85)+'px';tip.style.top=Math.max(65,p.y-9)+'px';renderChart();}
+  function openModal(title,body,footer='',options={}) {
+    const root = $('#modal-root');
+    if (!root.children.length) lastFocus = document.activeElement;
+    root.innerHTML = `
+      <div class="modal-backdrop" id="modal-backdrop">
+        <section class="modal ${options.wide?'wide':''} ${options.story?'story-modal':''}" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+          <header class="modal-header">
+            <div><h2 class="modal-title" id="modal-title">${icon(options.icon||'bag')}${esc(title)}</h2>${options.subtitle?`<p class="modal-subtitle">${esc(options.subtitle)}</p>`:''}</div>
+            <button class="icon-btn" id="close-modal" aria-label="إغلاق">${icon('close')}</button>
+          </header>
+          <div class="modal-body">${body}</div>
+          ${footer?`<footer class="modal-footer">${footer}</footer>`:''}
+        </section>
+      </div>`;
+    document.body.style.overflow = 'hidden';
+    $('#close-modal').onclick = closeModal;
+    $('#modal-backdrop').onclick = e => { if (e.target.id==='modal-backdrop') closeModal(); };
+    requestAnimationFrame(()=>{
+      const input = $('[autofocus]',root);
+      if (input) input.focus();
+      else $('#close-modal')?.focus();
+    });
+  }
+  function closeModal() {
+    const root = $('#modal-root');
+    if (!root.children.length) return;
+    root.innerHTML = '';
+    document.body.style.overflow = '';
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+  function confirmDialog(title,copy,onConfirm,button='حذف',danger=true){openModal(title,`<div class="confirm-icon" style="${danger?'':'background:var(--green-soft);color:var(--green)'}">${icon(danger?'trash':'info')}</div><p class="confirm-copy">${copy}</p>`,`<button class="btn" id="confirm-cancel">إلغاء</button><button class="btn ${danger?'btn-danger':'btn-primary'}" id="confirm-yes">${esc(button)}</button>`,{icon:danger?'alert':'info'});$('#confirm-cancel').onclick=closeModal;$('#confirm-yes').onclick=()=>{closeModal();onConfirm();};}
+  function toast(message,type='success',duration=4500){const el=document.createElement('div');el.className='toast '+type;el.innerHTML=icon(type==='error'?'alert':type==='warn'?'alert':type==='info'?'info':'check-circle')+`<span>${esc(message)}</span><button aria-label="إغلاق الإشعار">${icon('close')}</button>`;$('#toast-container').append(el);el.querySelector('button').onclick=()=>el.remove();setTimeout(()=>el.remove(),duration);while($('#toast-container').children.length>4)$('#toast-container').firstChild.remove();}
+  function showToast(message,type='success',duration=4500){toast(message,type,duration);}
+  function saveAndRender(message){touched=true;state.updatedAt=new Date().toISOString();metrics=calculate();evaluateBadges(true);renderAll();saveState();if(message)showToast(message);}
+  function submitForm(id) {
+    const form = $('#'+id);
+    if (!form) return;
+    if (typeof form.requestSubmit==='function') form.requestSubmit();
+    else form.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}));
+  }
+  function tradeForm(id=null){const t=id?state.trades.find(t=>t.id===id):null;tradeDraft=t?{...t}:{id:uid(),name:'',category:'إلكترونيات',buyDate:today(),buyPrice:'',expenses:0,status:'open',sellDate:today(),sellPrice:'',notes:'',rating:0,image:'',createdAt:new Date().toISOString()};openModal(t?'تعديل الصفقة':'صفقة جديدة',`<form id="trade-form"><div class="trade-form-layout"><div><div class="form-grid"><div class="field full"><label for="trade-name">اسم السلعة / الخدمة <span class="required">*</span></label><input id="trade-name" name="name" value="${esc(tradeDraft.name)}" placeholder="مثال: سماعات Sony WH-1000XM4" required maxlength="100" autofocus></div><div class="field"><label for="trade-category">التصنيف</label><select id="trade-category" name="category">${categories.map(c=>`<option ${tradeDraft.category===c.name?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label for="trade-buy-date">تاريخ الشراء <span class="required">*</span></label><input type="date" id="trade-buy-date" name="buyDate" value="${esc(tradeDraft.buyDate)}" max="${today()}" required></div><div class="field"><label for="trade-buy-price">ثمن الشراء <span class="required">*</span></label><div class="input-with-unit"><input type="number" id="trade-buy-price" name="buyPrice" value="${esc(tradeDraft.buyPrice)}" min="0" step="0.01" placeholder="0.00" required><span>${esc(state.settings.currency)}</span></div></div><div class="field"><label for="trade-expenses">مصاريف إضافية</label><div class="input-with-unit"><input type="number" id="trade-expenses" name="expenses" value="${esc(tradeDraft.expenses)}" min="0" step="0.01" placeholder="نقل، تنظيف، تغليف"><span>${esc(state.settings.currency)}</span></div></div><div class="field full"><label for="trade-status">حالة الصفقة</label><select id="trade-status" name="status"><option value="open" ${tradeDraft.status==='open'?'selected':''}>مفتوحة — في المخزون</option><option value="sold" ${tradeDraft.status==='sold'?'selected':''}>مباعة — تم البيع</option></select></div><div class="field sell-fields ${tradeDraft.status==='open'?'hidden':''}"><label for="trade-sell-date">تاريخ البيع <span class="required">*</span></label><input type="date" id="trade-sell-date" name="sellDate" value="${esc(tradeDraft.sellDate||today())}" max="${today()}"></div><div class="field sell-fields ${tradeDraft.status==='open'?'hidden':''}"><label for="trade-sell-price">ثمن البيع <span class="required">*</span></label><div class="input-with-unit"><input type="number" id="trade-sell-price" name="sellPrice" value="${esc(tradeDraft.sellPrice)}" min="0" step="0.01" placeholder="0.00"><span>${esc(state.settings.currency)}</span></div></div><div class="field full"><label for="trade-notes">ملاحظات ودروس مستفادة</label><textarea id="trade-notes" name="notes" placeholder="ما الذي تعلمته؟ ما الذي ستفعله بشكل أفضل؟" maxlength="2000">${esc(tradeDraft.notes)}</textarea></div><div class="field full"><span class="field-label">تقييم الصفقة</span><div class="rating-row" id="rating-row">${[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=tradeDraft.rating?'active':''}" data-rating="${n}" aria-label="${n} نجوم">★</button>`).join('')}<span>تقييمك لتجربة الصفقة</span></div></div></div></div><aside class="image-panel"><span class="field-label">صورة السلعة</span><div class="image-upload" id="image-upload"></div><div class="image-note">صورة واضحة تزيد فرص البيع. تُضغط الصور تلقائياً إلى 600px بجودة JPEG 0.7 وتُحفظ محلياً.</div></aside></div><div id="trade-warning"></div><div class="net-preview" id="net-preview"></div></form>`,`<button class="btn" id="trade-cancel">إلغاء</button><button class="btn btn-primary" type="button" id="trade-save">${icon('check')}${t?'حفظ التعديلات':'إضافة الصفقة'}</button>`,{wide:true,icon:t?'edit':'plus',subtitle:t?'حافظ على بياناتك دقيقة لتتخذ قرارات أفضل.':'سجّل التفاصيل الآن، وركّز على الفرصة.'});$('#trade-cancel').onclick=closeModal;$('#trade-form').onsubmit=saveTrade;$('#trade-save').onclick=()=>submitForm('trade-form');$('#trade-form').addEventListener('input',updateTradePreview);$('#trade-status').onchange=()=>{const sold=$('#trade-status').value==='sold';$$('.sell-fields').forEach(el=>el.classList.toggle('hidden',!sold));$('#trade-sell-price').required=sold;$('#trade-sell-date').required=sold;updateTradePreview();};$('#trade-status').dispatchEvent(new Event('change'));$('#rating-row').onclick=e=>{const b=e.target.closest('[data-rating]');if(!b)return;tradeDraft.rating=Number(b.dataset.rating);$$('.star-btn').forEach(s=>s.classList.toggle('active',Number(s.dataset.rating)<=tradeDraft.rating));};renderImageUpload();updateTradePreview();}
+  function renderImageUpload() {
+    const element = $('#image-upload');
+    if (!element) return;
+    element.innerHTML = `
+      ${tradeDraft.image ? `<img src="${esc(tradeDraft.image)}" alt="معاينة صورة السلعة"><small>${imageSize(tradeDraft.image)} • صورة محفوظة</small>` : `<span class="upload-icon">${icon('image')}</span><p>أضف صورة لسلعتك</p>`}
+      <div class="image-actions">
+        <button type="button" class="btn" id="gallery-image">${icon('image')}${tradeDraft.image?'تغيير':'المعرض'}</button>
+        <button type="button" class="btn" id="camera-image">${icon('camera')}كاميرا</button>
+        ${tradeDraft.image?`<button type="button" class="btn btn-danger" id="remove-image">${icon('trash')}حذف</button>`:''}
+      </div>
+      <small>JPEG / PNG / WEBP • ضغط تلقائي</small>
+      <input type="file" id="gallery-file" accept="image/*" hidden>
+      <input type="file" id="camera-file" accept="image/*" capture="environment" hidden>
+    `;
+    $('#gallery-image').onclick = () => $('#gallery-file').click();
+    $('#camera-image').onclick = () => $('#camera-file').click();
+    $('#remove-image')?.addEventListener('click',()=>{
+      tradeDraft.image = '';
+      renderImageUpload();
+    });
+    $('#gallery-file').onchange = e => handleImage(e.target.files[0]);
+    $('#camera-file').onchange = e => handleImage(e.target.files[0]);
+  }
+  function imageSize(data){if(!data)return '0 KB';const len=data.startsWith('data:image/svg')?data.length:data.split(',')[1]?.length*3/4||0;return len<1024?Math.round(len)+' B':(len/1024).toFixed(1)+' KB';}
+  async function handleImage(file) {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { showToast('اختر ملف صورة صالحاً.','warn'); return; }
+    if (file.size>30*1024*1024) { showToast('حجم الصورة كبيرة. الحد الأقصى 30 MB.','warn'); return; }
+    const draft = tradeDraft;
+    const reader = new FileReader();
+    reader.onerror = () => showToast('تعذّر قراءة الصورة. حاول مرة أخرى.','error');
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => showToast('تعذّر فتح الصورة. اختر صيغة أخرى.','error');
+      image.onload = () => {
+        if (tradeDraft!==draft || !$('#image-upload')) return;
+        try {
+          const scale = Math.min(1,600/Math.max(image.width,image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1,Math.round(image.width*scale));
+          canvas.height = Math.max(1,Math.round(image.height*scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(image,0,0,canvas.width,canvas.height);
+          draft.image = canvas.toDataURL('image/jpeg',.7);
+          renderImageUpload();
+          showToast('تم ضغط الصورة وحفظ معاينتها.');
+        } catch (error) {
+          showToast('تعذّر ضغط الصورة. اختر صورة أخرى.','error');
+        }
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  function updateTradePreview() {
+    if (!$('#trade-form')) return;
+    const buy = Number($('#trade-buy-price').value)||0;
+    const expenses = Number($('#trade-expenses').value)||0;
+    const sale = Number($('#trade-sell-price').value)||0;
+    const sold = $('#trade-status').value==='sold';
+    const total = buy+expenses;
+    const available = calculate(state.trades.filter(t=>t.id!==tradeDraft.id)).cash;
+    const protectedAmount = state.settings.protect ? state.settings.protected : 0;
+    const projected = available-total+(sold?sale:0);
+    let warning = '', error = false;
+    if (!Number.isFinite(total) || !Number.isFinite(sale) || buy<0 || expenses<0 || sale<0) {
+      warning = 'أدخل مبالغاً صحيحة وغير سالبة.';
+      error = true;
+    } else if (total>available) {
+      warning = `تكلفة الصفقة (${money(total)}) تتجاوز السيولة المتاحة (${money(available)}). خفّض التكلفة أو عدّل رأس المال في الإعدادات.`;
+      error = true;
+    } else if (projected<protectedAmount) {
+      warning = `ستنخفض هذه الصفقة رصيدك إلى ${money(projected)}، أقل من رأس المال المحمي (${money(protectedAmount)}). الحد المتاح للاستثمار: ${money(Math.max(0,available-protectedAmount))}.`;
+      error = true;
+    } else if (state.settings.protect && projected<protectedAmount+50 && total>0) {
+      warning = 'انتبه: ستقترب من الحد المحمي لرأس المال بعد هذه الصفقة.';
+    }
+    const buyDate = $('#trade-buy-date').value;
+    const sellDate = $('#trade-sell-date').value;
+    $('#trade-sell-date').min = buyDate || '';
+    if (sold && sellDate && buyDate && sellDate<buyDate) {
+      warning = 'تاريخ البيع لا يمكن أن يكون قبل تاريخ الشراء.';
+      error = true;
+    }
+    $('#trade-warning').innerHTML = warning ? `<div class="form-notice ${error?'error':''}">${icon('alert')}<span>${esc(warning)}</span></div>` : '';
+    $('#trade-save').disabled = error;
+    $('#net-preview').innerHTML = `<span>${sold?'صافي الربح المتوقع':'إجمالي تكلفة الصفقة'}<br><small>${sold?`التكلفة ${money(total)} • العائد ${num(total?(sale-total)/total*100:0,1)}%`:`السيولة المتاحة ${money(available)}${state.settings.protect?' • محمي '+money(protectedAmount):''}`}</small></span><strong style="color:${sold&&sale-total<0?'var(--red)':'var(--green)'}"><bdi>${sold?signed(sale-total,2):num(total)}</bdi> <small>${esc(state.settings.currency)}</small></strong>`;
+  }
+  function saveTrade(e) {
+    e.preventDefault();
+    const form = $('#trade-form');
+    updateTradePreview();
+    if (!form.reportValidity() || $('#trade-save').disabled) return;
+    const values = Object.fromEntries(new FormData(form));
+    const status = values.status;
+    const buyPrice = Number(values.buyPrice);
+    const expenses = Number(values.expenses)||0;
+    const sellPrice = status==='sold' ? Number(values.sellPrice) : 0;
+    if (!values.name.trim()) { showToast('أدخل اسم السلعة أو الخدمة.','warn'); return; }
+    if (![buyPrice,expenses,sellPrice].every(Number.isFinite) || buyPrice<0 || expenses<0 || sellPrice<0) {
+      showToast('المبالغ لا يمكن أن تكون سالبة أو غير صالحة.','warn');
+      return;
+    }
+    const trade = {
+      ...tradeDraft, name:values.name.trim(), category:values.category,
+      buyDate:values.buyDate, buyPrice, expenses, status,
+      sellDate:status==='sold'?values.sellDate:'', sellPrice,
+      notes:values.notes.trim(), rating:tradeDraft.rating, image:tradeDraft.image
+    };
+    const index = state.trades.findIndex(t=>t.id===trade.id);
+    if (index>=0) state.trades[index] = trade;
+    else state.trades.unshift(trade);
+    closeModal();
+    saveAndRender(index>=0?'تم حفظ تعديلات الصفقة.':status==='sold'?'تم تسجيل الصفقة المباعة.':'تمت إضافة الصفقة إلى مخزونك.');
+  }
+  function sellTrade(id){const t=state.trades.find(t=>t.id===id);if(!t||t.status!=='open')return;openModal('بيع سريع',`<div style="display:flex;gap:12px;align-items:center;margin-bottom:18px"><img src="${esc(t.image||productArt(t.category))}" alt="${esc(t.name)}" style="width:55px;height:55px;object-fit:cover;border-radius:10px"><div><h3 style="font-size:13px">${esc(t.name)}</h3><p class="muted" style="font-size:10px">${esc(t.category)} • التكلفة ${money(cost(t))}</p></div></div><form id="sell-form"><div class="form-grid"><div class="field"><label for="quick-date">تاريخ البيع</label><input id="quick-date" type="date" value="${today()}" min="${t.buyDate}" max="${today()}" required></div><div class="field"><label for="quick-price">ثمن البيع <span class="required">*</span></label><div class="input-with-unit"><input type="number" id="quick-price" min="0" step="0.01" placeholder="0.00" required autofocus><span>${esc(state.settings.currency)}</span></div></div><div class="field full"><label for="quick-notes">ملاحظة / درس مستفاد</label><textarea id="quick-notes" maxlength="2000" placeholder="كيف كانت تجربة البيع؟">${esc(t.notes)}</textarea></div></div><div class="net-preview" id="quick-preview"></div><div id="quick-warning"></div></form>`,`<button class="btn" id="quick-cancel">إلغاء</button><button class="btn btn-primary" type="button" id="quick-submit">${icon('check')}تأكيد البيع</button>`,{icon:'check-circle',subtitle:'خطوة جديدة نحو هدفك. سجّل نتيجة البيع.'});const update=()=>{const price=Number($('#quick-price').value)||0;const profit=price-cost(t);$('#quick-preview').innerHTML=`<span>صافي الربح / الخسارة</span><strong style="color:${profit<0?'var(--red)':'var(--green)'}"><bdi>${signed(profit,2)}</bdi> <small>${esc(state.settings.currency)}</small></strong>`;const projected=metrics.cash+price;const warn=state.settings.protect&&projected<state.settings.protected;$('#quick-warning').innerHTML=warn?`<div class="form-notice">${icon('shield')}سيصبح الرصيد ${money(projected)}، أقل من المبلغ المحمي.</div>`:'';};$('#quick-price').oninput=update;$('#quick-cancel').onclick=closeModal;$('#quick-submit').onclick=()=>submitForm('sell-form');$('#sell-form').onsubmit=e=>{e.preventDefault();if(!e.target.reportValidity())return;const price=Number($('#quick-price').value);if(!Number.isFinite(price)||price<0)return;t.status='sold';t.sellDate=$('#quick-date').value;t.sellPrice=price;t.notes=$('#quick-notes').value.trim();closeModal();saveAndRender(net(t)>0?`تم البيع! ربح صافٍ ${money(net(t))}.`:'تم تسجيل البيع وتحديث الرصيد.');};update();}
+  function deleteTrade(id){const t=state.trades.find(t=>t.id===id);if(!t)return;confirmDialog('حذف الصفقة',`هل تريد حذف <strong>${esc(t.name)}</strong>؟ سيتم تحديث الرصيد والمخزون والتحليلات تلقائياً. لا يمكن التراجع عن هذا الإجراء.`,()=>{state.trades=state.trades.filter(t=>t.id!==id);saveAndRender('تم حذف الصفقة وتحديث الرصيد.');},'حذف الصفقة');}
+  function lightbox(id){const t=state.trades.find(t=>t.id===id);if(!t)return;openModal(t.name,`<img class="lightbox-image" src="${esc(t.image||productArt(t.category))}" alt="${esc(t.name)}"><div class="lightbox-details"><div>الشراء<strong>${money(t.buyPrice)}</strong></div><div>المصاريف<strong>${money(t.expenses)}</strong></div><div>${t.status==='sold'?'البيع':'التكلفة الإجمالية'}<strong>${money(t.status==='sold'?t.sellPrice:cost(t))}</strong></div></div><p class="lightbox-notes">${esc(t.category)} • شراء: ${longDate(t.buyDate)}${t.status==='sold'?' • بيع: '+longDate(t.sellDate):''}<br>${esc(t.notes||'لا توجد ملاحظات لهذه الصفقة.')}${t.rating?'<br><span style="color:var(--amber)">'+ '★'.repeat(t.rating)+'</span>':''}</p>`,`<button class="btn" id="lightbox-close">إغلاق</button><button class="btn" id="lightbox-edit">${icon('edit')}تعديل</button>${t.status==='open'?`<button class="btn btn-primary" id="lightbox-sell">${icon('check')}بيع سريع</button>`:''}`,{wide:true,icon:'image',subtitle:t.status==='sold'?`صافي الربح: ${money(net(t))}`:'صفقة مفتوحة — في المخزون'});$('#lightbox-close').onclick=closeModal;$('#lightbox-edit').onclick=()=>tradeForm(id);$('#lightbox-sell')?.addEventListener('click',()=>sellTrade(id));}
+  function openSettings(){const s=state.settings;openModal('إعدادات التحدي',`<form id="settings-form"><div class="form-grid"><div class="field"><label for="setting-initial">رأس مال البداية</label><div class="input-with-unit"><input id="setting-initial" type="number" min="0" step="0.01" value="${s.initial}" required><span>${esc(s.currency)}</span></div></div><div class="field"><label for="setting-goal">الهدف النهائي</label><div class="input-with-unit"><input id="setting-goal" type="number" min="0.01" step="0.01" value="${s.goal}" required><span>${esc(s.currency)}</span></div></div><div class="field"><label for="setting-currency">رمز / اسم العملة</label><input id="setting-currency" value="${esc(s.currency)}" maxlength="12" placeholder="درهم، ريال، USD..." required></div><div class="field"><label for="setting-stale">تنبيه الركود بعد (أيام)</label><input id="setting-stale" type="number" min="1" max="3650" value="${s.staleDays}" required></div></div><div class="toggle-row"><div><div class="toggle-title">${icon('shield')}حماية رأس المال</div><div class="toggle-desc">احتفظ بمبلغ آمن لا يُستخدم في الصفقات الجديدة.</div></div><label class="switch"><input id="setting-protect" type="checkbox" ${s.protect?'checked':''} aria-label="تفعيل حماية رأس المال"><span></span></label></div><div class="field" id="protected-field"><label for="setting-protected">المبلغ المحمي</label><div class="input-with-unit"><input id="setting-protected" type="number" min="0" step="0.01" value="${s.protected}"><span>${esc(s.currency)}</span></div><small>لن يسمح التطبيق بصفقة تخفض الرصيد دون هذا المبلغ.</small></div><div class="settings-note">${icon('database')}<div>تُحفظ إعداداتك وصفقاتك وصورك محلياً عبر IndexedDB. يمكنك تنزيل نسخة احتياطية في أي وقت.</div></div><div class="storage-detail"><span>حجم البيانات المحفوظة</span><strong id="settings-storage"></strong></div><div class="storage-detail"><span>عدد الصور</span><strong>${state.trades.filter(t=>t.image).length} صور</strong></div></form>`,`<button class="btn" id="install-btn">${icon('download')}تثبيت التطبيق</button><button class="btn" id="settings-cancel">إلغاء</button><button class="btn btn-primary" type="button" id="settings-save">${icon('check')}حفظ الإعدادات</button>`,{icon:'settings',subtitle:'تحدّيك، قواعدك. عدّل الأهداف لتناسب طموحك.'});$('#settings-storage').textContent=$('#storage-size').textContent;$('#settings-cancel').onclick=closeModal;$('#settings-save').onclick=()=>submitForm('settings-form');$('#install-btn').onclick=installApp;$('#setting-protect').onchange=()=>{$('#protected-field').classList.toggle('hidden',!$('#setting-protect').checked);$('#setting-protected').required=$('#setting-protect').checked;};$('#setting-protect').dispatchEvent(new Event('change'));    $('#settings-form').onsubmit = e => {
+      e.preventDefault();
+      const initial = Number($('#setting-initial').value);
+      const goal = Number($('#setting-goal').value);
+      const protectedAmount = Number($('#setting-protected').value);
+      const staleDays = Number($('#setting-stale').value);
+      const currency = $('#setting-currency').value.trim();
+      const protect = $('#setting-protect').checked;
+      if (![initial,goal,staleDays].every(Number.isFinite) || initial<0 || staleDays<1) { showToast('تحقق من صحة القيم المدخلة.','warn'); return; }
+      if (!currency) { showToast('أدخل اسم العملة.','warn'); return; }
+      if (goal<=initial) { showToast('الهدف النهائي يجب أن يكون أكبر من رأس المال.','warn'); return; }
+      if (protect && (!Number.isFinite(protectedAmount) || protectedAmount<0)) { showToast('أدخل مبلغاً محمياً صحيحاً.','warn'); return; }
+      if (protect && protectedAmount>initial) { showToast('المبلغ المحمي لا يمكن أن يتجاوز رأس مال البداية.','warn'); return; }
+      state.settings = { initial, goal, currency, staleDays: Math.round(staleDays), protect, protected: Math.max(0,protectedAmount) };
+      closeModal();
+      saveAndRender('تم حفظ إعدادات تحدّيك.');
+    };
+  }
+  function badgeManager(){openModal('شارات الرحلة',`<p class="muted" style="font-size:11px">احتفل بكل إنجاز. أضف شارات مخصصة لتحفّز نفسك على الاستمرار.</p><div class="badge-manager-list">${state.badges.map(b=>`<div class="badge-manager-row"><span class="badge-symbol" style="color:var(--${b.color});background:var(--${b.color}-soft)">${icon(b.icon)}</span><div><h3>${esc(b.name)} ${b.earnedAt?'<span class="green" style="font-size:9px">• مفتوحة</span>':''}</h3><p>${esc(badgeCondition(b))}</p></div><div class="row-actions"><button class="row-action" data-badge-edit="${esc(b.id)}" title="تعديل الشارة">${icon('edit')}</button><button class="row-action delete" data-badge-delete="${esc(b.id)}" title="حذف الشارة">${icon('trash')}</button></div></div>`).join('')}</div>`,`<button class="btn" id="badges-close">إغلاق</button><button class="btn btn-primary" id="add-badge">${icon('plus')}إضافة شارة</button>`,{icon:'trophy'});$('#badges-close').onclick=closeModal;$('#add-badge').onclick=()=>badgeEditor();$$('[data-badge-edit]').forEach(b=>b.onclick=()=>badgeEditor(b.dataset.badgeEdit));$$('[data-badge-delete]').forEach(b=>b.onclick=()=>{const badge=state.badges.find(x=>x.id===b.dataset.badgeDelete);confirmDialog('حذف الشارة',`هل تريد حذف شارة <strong>${esc(badge.name)}</strong>؟ لن تتأثر صفقاتك أو رصيدك.`,()=>{state.badges=state.badges.filter(x=>x.id!==badge.id);saveAndRender('تم حذف الشارة.');badgeManager();},'حذف الشارة');});}
+  function badgeEditor(id=null) {
+    const b = id ? state.badges.find(b=>b.id===id) : null;
+    badgeDraft = b ? {...b} : {id:uid(),name:'',description:'',type:'wins',target:1,icon:'trophy',color:'green',earnedAt:null};
+    openModal(b?'تعديل شارة':'شارة مخصصة جديدة',`
+      <form id="badge-form">
+        <div class="form-grid">
+          <div class="field full"><label for="badge-name">اسم الشارة</label><input id="badge-name" value="${esc(badgeDraft.name)}" placeholder="مثال: تاجر الأسبوع" required maxlength="35" autofocus></div>
+          <div class="field full"><label for="badge-description">وصف مختصر</label><input id="badge-description" value="${esc(badgeDraft.description)}" placeholder="إنجاز يستحق الاحتفال" maxlength="65"></div>
+          <div class="field"><label for="badge-type">شرط فتح الشارة</label><select id="badge-type">
+            <option value="equity" ${badgeDraft.type==='equity'?'selected':''}>الوصول لمبلغ إجمالي</option>
+            <option value="wins" ${badgeDraft.type==='wins'?'selected':''}>عدد الصفقات الرابحة</option>
+            <option value="streak" ${badgeDraft.type==='streak'?'selected':''}>سلسلة أرباح متتالية</option>
+            <option value="percent" ${badgeDraft.type==='percent'?'selected':''}>نسبة ربح في صفقة واحدة</option>
+          </select></div>
+          <div class="field"><label for="badge-target">القيمة المطلوبة</label><input id="badge-target" type="number" min="1" step="0.01" value="${badgeDraft.target}" required></div>
+          <div class="field"><label for="badge-icon">أيقونة الشارة</label><select id="badge-icon">${badgeIcons.map(i=>`<option value="${i}" ${i===badgeDraft.icon?'selected':''}>${({bolt:'برق',shield:'درع',fire:'نار',target:'هدف',crown:'تاج',trophy:'كأس',sparkles:'نجوم',star:'نجمة'})[i]}</option>`).join('')}</select></div>
+          <div class="field"><span class="field-label">لون الشارة</span><div class="color-options">${badgeColors.map(c=>`<button type="button" class="color-option ${badgeDraft.color===c?'selected':''}" data-color="${c}" style="background:var(--${c})" aria-label="${c}"></button>`).join('')}</div></div>
+        </div>
+        <div class="badge-preview" id="badge-preview"></div>
+      </form>`,
+      `<button class="btn" id="badge-back">رجوع</button><button class="btn btn-primary" type="button" id="badge-save">${icon('check')}حفظ الشارة</button>`,
+      {icon:'trophy'}
+    );
+    const preview = () => {
+      const type = $('#badge-type').value;
+      $('#badge-target').step = ['wins','streak'].includes(type) ? '1' : '0.01';
+      $('#badge-preview').innerHTML = `<span class="badge-symbol" style="color:var(--${badgeDraft.color});background:var(--${badgeDraft.color}-soft)">${icon(badgeDraft.icon)}</span><div><strong>${esc($('#badge-name').value||'شارتك الجديدة')}</strong><p class="muted" style="font-size:10px">${esc(badgeCondition({...badgeDraft,type,target:Number($('#badge-target').value)||1}))}</p></div>`;
+    };
+    $('#badge-back').onclick = badgeManager;
+    $('#badge-save').onclick = () => submitForm('badge-form');
+    $$('[data-color]').forEach(el=>el.onclick=()=>{
+      badgeDraft.color = el.dataset.color;
+      $$('[data-color]').forEach(c=>c.classList.toggle('selected',c===el));
+      preview();
+    });
+    $('#badge-form').oninput = () => {
+      badgeDraft.icon = $('#badge-icon').value;
+      preview();
+    };
+    preview();
+    $('#badge-form').onsubmit = e => {
+      e.preventDefault();
+      if (!e.target.reportValidity()) return;
+      const name = $('#badge-name').value.trim();
+      const target = Number($('#badge-target').value);
+      if (!name || !Number.isFinite(target) || target<=0) {
+        showToast('أدخل اسماً وقيمة صحيحة للشارة.','warn');
+        return;
+      }
+      const updated = {
+        ...badgeDraft, name, description:$('#badge-description').value.trim(),
+        type:$('#badge-type').value, target, icon:$('#badge-icon').value
+      };
+      if (b && (b.type!==updated.type || b.target!==updated.target)) updated.earnedAt = null;
+      const index = state.badges.findIndex(x=>x.id===updated.id);
+      if (index>=0) state.badges[index] = updated;
+      else state.badges.push(updated);
+      closeModal();
+      saveAndRender(b?'تم تحديث الشارة.':'تمت إضافة الشارة.');
+      badgeManager();
+    };
+  }
+  function badgeDetail(id){const b=state.badges.find(b=>b.id===id);if(!b)return;const value=badgeValue(b);const progress=clamp(value/b.target*100,0,100);openModal(b.name,`<div class="badge-detail"><span class="badge-symbol" style="color:var(--${b.color});background:var(--${b.color}-soft)">${icon(b.icon)}</span><h3>${esc(b.name)}</h3><p>${esc(b.description||badgeCondition(b))}</p><div class="badge-progress"><span style="width:${progress}%"></span></div><p class="badge-progress-label">${num(value,1)} / ${num(b.target)} ${b.type==='percent'?'%':''}</p><p style="font-size:11px;margin-top:13px;color:${b.earnedAt?'var(--green)':'var(--muted)'}">${b.earnedAt?'✓ شارة مفتوحة — '+longDate(b.earnedAt.slice(0,10)):'واصل التقدم لفتح هذه الشارة.'}</p></div>`,`<button class="btn" id="badge-detail-close">إغلاق</button><button class="btn" id="badge-detail-edit">${icon('edit')}تعديل الشارة</button>`,{icon:'trophy'});$('#badge-detail-close').onclick=closeModal;$('#badge-detail-edit').onclick=()=>badgeEditor(id);}
+  function rounded(ctx,x,y,w,h,r) {
+    r = Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.lineTo(x+w-r,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);
+    ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);
+    ctx.quadraticCurveTo(x,y,x+r,y);
+    ctx.closePath();
+  }
+  function storyCard(){openModal('بطاقة النتيجة',`<canvas id="story-canvas" class="story-preview" width="720" height="960" aria-label="بطاقة النتيجة للمشاركة"></canvas><p class="story-note">720 × 960 بكسل • جاهزة للمشاركة على إنستغرام وواتساب</p>`,`<button class="btn" id="story-close">إغلاق</button><button class="btn btn-primary" id="download-story">${icon('download')}تحميل PNG</button>`,{story:true,icon:'image',subtitle:'رحلتك تستحق أن تُروى. شارك تقدّمك.'});drawStory();$('#story-close').onclick=closeModal;$('#download-story').onclick=downloadStory;}
+  function drawStory(){const canvas=$('#story-canvas');if(!canvas)return;const ctx=canvas.getContext('2d');const s=state.settings;ctx.clearRect(0,0,720,960);const g=ctx.createLinearGradient(0,0,720,960);g.addColorStop(0,'#142b2b');g.addColorStop(.45,'#0e1924');g.addColorStop(1,'#0b121d');ctx.fillStyle=g;ctx.fillRect(0,0,720,960);ctx.strokeStyle='rgba(52,214,160,.10)';ctx.lineWidth=1;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(720,0,150+i*75,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#34d6a0';rounded(ctx,46,43,52,52,14);ctx.fill();ctx.strokeStyle='#0b2920';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(60,78);ctx.lineTo(60,66);ctx.moveTo(72,78);ctx.lineTo(72,58);ctx.moveTo(84,78);ctx.lineTo(84,52);ctx.stroke();ctx.textAlign='right';ctx.direction='rtl';ctx.fillStyle='#eef3f8';ctx.font='bold 28px Tahoma, Arial';ctx.fillText('تحدّي.',674,76);ctx.fillStyle='#8e9bad';ctx.font='17px Tahoma, Arial';ctx.fillText('صفقة صغيرة. فرصة كبيرة.',674,105);ctx.textAlign='center';ctx.fillStyle='#34d6a0';ctx.font='18px Tahoma, Arial';ctx.fillText('رحلتي نحو الحرية المالية',360,181);ctx.fillStyle='#eef3f8';ctx.font='bold 31px Tahoma, Arial';ctx.fillText(`تحدي ${num(s.initial)} ${s.currency} ← ${num(s.goal)} ${s.currency}`,360,236);ctx.fillStyle='#8e9bad';ctx.font='18px Tahoma, Arial';ctx.fillText('إجمالي القيمة الحالية',360,309);ctx.fillStyle='#eef3f8';ctx.font='bold 76px Arial, sans-serif';ctx.direction='ltr';ctx.fillText(num(metrics.total),360,397);ctx.direction='rtl';ctx.fillStyle='#34d6a0';ctx.font='21px Tahoma, Arial';ctx.fillText(s.currency,360,435);ctx.fillStyle='#8e9bad';ctx.font='16px Tahoma, Arial';ctx.textAlign='right';ctx.fillText(phase(),674,493);ctx.textAlign='left';ctx.fillStyle='#34d6a0';ctx.font='bold 22px Arial, sans-serif';ctx.direction='ltr';ctx.fillText(num(metrics.progress,2)+'%',46,493);ctx.fillStyle='#243442';rounded(ctx,46,516,628,12,6);ctx.fill();ctx.fillStyle='#34d6a0';rounded(ctx,46,516,Math.max(12,628*metrics.progress/100),12,6);ctx.fill();const stats=[{x:46,y:563,label:'صافي الربح',value:signed(metrics.profit),unit:s.currency,color:'#34d6a0'},{x:370,y:563,label:'نسبة النجاح',value:num(metrics.winRate,1)+'%',unit:metrics.wins+' صفقات رابحة',color:'#aa93ff'},{x:46,y:700,label:'أفضل سلسلة ربح',value:num(metrics.bestStreak),unit:'صفقات متتالية',color:'#f3bd65'},{x:370,y:700,label:'الشارات المفتوحة',value:state.badges.filter(b=>b.earnedAt).length+' / '+state.badges.length,unit:'إنجازات تستحق الفخر',color:'#69a9ff'}];for(const st of stats){ctx.fillStyle='#162332';ctx.strokeStyle='#283b4b';ctx.lineWidth=1;rounded(ctx,st.x,st.y,304,115,15);ctx.fill();ctx.stroke();ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#8e9bad';ctx.font='16px Tahoma, Arial';ctx.fillText(st.label,st.x+280,st.y+30);ctx.textAlign='left';ctx.direction='ltr';ctx.fillStyle=st.color;ctx.font='bold 29px Arial, sans-serif';ctx.fillText(st.value,st.x+24,st.y+69);ctx.direction='rtl';ctx.textAlign='right';ctx.fillStyle='#8e9bad';ctx.font='13px Tahoma, Arial';ctx.fillText(st.unit,st.x+280,st.y+94);}ctx.fillStyle='#34d6a0';ctx.textAlign='center';ctx.direction='rtl';ctx.font='18px Tahoma, Arial';ctx.fillText('كل صفقة، خطوة أقرب.',360,873);ctx.fillStyle='#8e9bad';ctx.font='14px Tahoma, Arial';ctx.fillText(longDate(today()),360,909);ctx.fillStyle='#607187';ctx.font='12px Tahoma, Arial';ctx.fillText('صُنع بتحدّي • بياناتك تبقى على جهازك',360,939);}
+  function downloadStory(){const c=$('#story-canvas');if(!c)return;c.toBlob(blob=>{if(!blob){showToast('تعذّر إنشاء الصورة.','error');return;}download(blob,`tahaddi-story-${today()}.png`);showToast('تم تنزيل بطاقة النتيجة بصيغة PNG.');},'image/png');}
+  function download(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+  function exportCSV(){const header=['المعرف','السلعة / الخدمة','التصنيف','تاريخ الشراء','ثمن الشراء','المصاريف','التكلفة','الحالة','تاريخ البيع','ثمن البيع','صافي الربح','نسبة الربح','الملاحظات','التقييم'];const rows=state.trades.map(t=>[t.id,t.name,t.category,t.buyDate,t.buyPrice,t.expenses,cost(t),t.status==='sold'?'مباعة':'مفتوحة',t.sellDate,t.status==='sold'?t.sellPrice:'',t.status==='sold'?net(t):'',t.status==='sold'?(cost(t)?(net(t)/cost(t)*100).toFixed(2):0):'',t.notes,t.rating]);const csv='\uFEFF'+[header,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8;'}),`tahaddi-trades-${today()}.csv`);showToast('تم تصدير CSV بدعم العربية في Excel.');}
+  function exportJSON(){const data={...state,exportedAt:new Date().toISOString(),app:'tahaddi',schemaVersion:1};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`tahaddi-backup-${today()}.json`);showToast('تم تنزيل النسخة الاحتياطية مع الصور والشارات.');}
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.trades)) {
+      throw new Error('الملف لا يحتوي على سجل صفقات صالح.');
+    }
+    const finite = (value, fallback=0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+    const s = raw.settings || raw.config || raw;
+    const initial = Math.max(0, finite(s.initial ?? s.capital ?? s.startCapital, 100));
+    const goal = Math.max(initial+1, finite(s.goal ?? s.target ?? s.targetAmount, 100000));
+    const protect = typeof s.protect === 'boolean' ? s.protect : s.protection !== false;
+    const settings = {
+      initial, goal,
+      currency: String(s.currency || 'درهم').slice(0,12),
+      staleDays: clamp(Math.round(finite(s.staleDays ?? s.stagnationDays,14)),1,3650),
+      protect,
+      protected: Math.min(initial, Math.max(0, finite(s.protected ?? s.protectedAmount, Math.min(100,initial))))
+    };
+    const usedIds = new Set();
+    const trades = raw.trades.map((t,i) => {
+      if (!t || typeof t !== 'object') throw new Error('بيانات صفقة غير صالحة.');
+      const buyPrice = Math.max(0, finite(t.buyPrice ?? t.buy ?? t.purchasePrice));
+      const expenses = Math.max(0, finite(t.expenses ?? t.extraCosts));
+      const sellPrice = Math.max(0, finite(t.sellPrice ?? t.sale ?? t.salePrice));
+      const status = ['sold','مباعة','closed'].includes(t.status) ? 'sold' : 'open';
+      const buyDate = dateValue(t.buyDate || t.purchaseDate) ? (t.buyDate || t.purchaseDate) : today();
+      let sellDate = dateValue(t.sellDate || t.saleDate) ? (t.sellDate || t.saleDate) : today();
+      if (sellDate < buyDate) sellDate = buyDate;
+      let id = String(t.id || uid()).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80) || 'import-'+i;
+      if (usedIds.has(id)) id += '-'+i;
+      usedIds.add(id);
+      const image = typeof t.image === 'string' && /^data:image\/(jpeg|jpg|png|webp|svg\+xml)[;,]/i.test(t.image) ? t.image : '';
+      return {
+        id, name:String(t.name || t.itemName || t.product || 'سلعة مستوردة').slice(0,100),
+        category:categories.some(c=>c.name===t.category) ? t.category : 'أخرى',
+        buyPrice, expenses, sellPrice, status, buyDate,
+        sellDate:status==='sold'?sellDate:'',
+        notes:String(t.notes ?? t.description ?? t.lessons ?? '').slice(0,2000),
+        rating:clamp(Math.round(finite(t.rating)),0,5), image,
+        createdAt:t.createdAt || new Date().toISOString()
+      };
+    });
+    const badgeSource = Array.isArray(raw.badges) ? raw.badges : Array.isArray(raw.achievements) ? raw.achievements : defaultBadges();
+    const badgeIds = new Set();
+    const badges = badgeSource.filter(b=>b && typeof b==='object').map((b,i) => {
+      let id = String(b.id || uid()).replace(/[^a-zA-Z0-9_-]/g,'') || 'badge-'+i;
+      if (badgeIds.has(id)) id += '-'+i;
+      badgeIds.add(id);
+      const type = b.type || b.condition?.type || b.condition || 'wins';
+      const earned = b.earnedAt || b.unlockedAt;
+      return {
+        id, name:String(b.name || 'شارة مخصصة').slice(0,35),
+        description:String(b.description || '').slice(0,65),
+        type:({total:'equity',winCount:'wins',profitPercent:'percent'})[type] || (['equity','wins','streak','percent'].includes(type)?type:'wins'),
+        target:Math.max(1, finite(b.target ?? b.condition?.target ?? b.threshold,1)),
+        icon:badgeIcons.includes(b.icon)?b.icon:'trophy',
+        color:badgeColors.includes(b.color)?b.color:'green',
+        earnedAt:earned && !Number.isNaN(Date.parse(earned)) ? String(earned) : b.unlocked===true ? new Date().toISOString() : null
+      };
+    });
+    return {
+      version:1, settings, trades, badges,
+      theme:raw.theme==='light'?'light':'dark',
+      seeded:!!raw.seeded,
+      updatedAt:raw.updatedAt || new Date().toISOString()
+    };
+  }
+  async function importJSON(file){if(!file)return;if(file.size>60*1024*1024){showToast('النسخة كبيرة جداً. الحد الأقصى 60 MB.','warn');return;}try{const text=await file.text();const raw=JSON.parse(text.replace(/^\uFEFF/,''));const data=normalizeState(raw.data||raw);confirmDialog('استيراد نسخة احتياطية',`تحتوي النسخة على <strong>${data.trades.length} صفقة</strong> و<strong>${data.badges.length} شارة</strong> و<strong>${data.trades.filter(t=>t.image).length} صور</strong>.<br>سيتم استبدال بياناتك الحالية. ننصح بتنزيل نسخة احتياطية أولاً.`,()=>{state=data;ui.page=1;ui.filter='all';ui.category='all';ui.search='';$('#trade-search').value='';saveAndRender('تم استيراد النسخة الاحتياطية بنجاح.');},'استيراد واستبدال',false);}catch(err){showToast(err instanceof SyntaxError?'ملف JSON غير صالح. اختر نسخة احتياطية صحيحة.':err.message||'تعذّر استيراد الملف.','error',6000);}finally{$('#import-file').value='';}}
+  function resetChallenge(){openModal('إعادة تعيين التحدي',`<div class="confirm-icon">${icon('reset')}</div><p class="confirm-copy">ستبدأ رحلتك من جديد. سيتم حذف <strong>جميع الصفقات والصور</strong> وإعادة تقدم الشارات إلى الصفر.<br>ستبقى إعدادات التحدي والشارات المخصصة كما هي.<br><br>هذه الخطوة <strong>1 من 2</strong>. ننصح بحفظ نسخة احتياطية قبل المتابعة.</p>`,`<button class="btn" id="reset-backup">${icon('download')}حفظ نسخة أولاً</button><button class="btn" id="reset-cancel">إلغاء</button><button class="btn btn-danger" id="reset-next">متابعة</button>`,{icon:'reset'});$('#reset-backup').onclick=exportJSON;$('#reset-cancel').onclick=closeModal;$('#reset-next').onclick=()=>{openModal('تأكيد أخير',`<div class="confirm-icon">${icon('alert')}</div><p class="confirm-copy">هذه الخطوة <strong>2 من 2</strong> ولا يمكن التراجع عنها.<br>هل أنت متأكد من حذف جميع الصفقات وبدء التحدي من الصفر؟</p><label class="confirm-check"><input type="checkbox" id="reset-confirm-check">أفهم أن جميع الصفقات والصور ستُحذف.</label>`,`<button class="btn" id="reset-back">رجوع</button><button class="btn btn-danger" id="reset-final" disabled>${icon('reset')}نعم، إعادة التحدي</button>`,{icon:'alert'});$('#reset-back').onclick=resetChallenge;$('#reset-confirm-check').onchange=e=>$('#reset-final').disabled=!e.target.checked;$('#reset-final').onclick=()=>{if(!$('#reset-confirm-check').checked)return;state.trades=[];state.seeded=false;state.badges.forEach(b=>b.earnedAt=null);ui.filter='all';ui.category='all';ui.search='';ui.page=1;$('#trade-search').value='';closeModal();saveAndRender('تمت إعادة التحدي. صفحتك الجديدة جاهزة!');};};}
+  function backupModal(){openModal('النسخ الاحتياطي',`<div class="help-grid"><div class="help-item">${icon('database')}<div><h3>بياناتك ملكك</h3><p>يتم حفظ الصفقات والإعدادات والشارات والصور محلياً. تصدير نسخة JSON يحفظ كل شيء في ملف واحد.</p></div></div><div class="help-item">${icon('download')}<div><h3>نسخة احتياطية شاملة</h3><p>احفظ نسخة على جهازك أو سحابتك الخاصة قبل تغيير الهاتف أو إعادة تعيين التحدي.</p></div></div><div class="help-item">${icon('upload')}<div><h3>استعادة في أي وقت</h3><p>استورد ملف JSON لاستعادة كل بياناتك. سيُطلب تأكيدك قبل استبدال البيانات الحالية.</p></div></div></div>`,`<button class="btn" id="backup-import">${icon('upload')}استيراد نسخة</button><button class="btn btn-primary" id="backup-export">${icon('download')}حفظ نسخة JSON</button>`,{icon:'database'});$('#backup-import').onclick=()=>{closeModal();$('#import-file').click();};$('#backup-export').onclick=exportJSON;}
+  function helpModal(){openModal('كيف يعمل تحدّيك؟',`<div class="help-grid"><div class="help-item">${icon('plus')}<div><h3>1. أضف صفقة</h3><p>سجّل السلعة، تكلفة الشراء والمصاريف. تُخصم التكلفة من السيولة وتنتقل إلى المخزون.</p></div></div><div class="help-item">${icon('check-circle')}<div><h3>2. بع وتعلّم</h3><p>سجّل سعر البيع عبر البيع السريع. يُحسب صافي الربح بعد المصاريف، وتُحدّث التحليلات فوراً.</p></div></div><div class="help-item">${icon('shield')}<div><h3>3. احمِ رأس مالك</h3><p>فعّل الحماية وحدد مبلغاً آمناً. يظهر المتاح للصرف بعد خصم المبلغ المحمي.</p></div></div><div class="help-item">${icon('trophy')}<div><h3>4. احتفل بالإنجاز</h3><p>تُفتح الشارات تلقائياً عند تحقيق الشروط. شارك تقدمك ببطاقة PNG أو أضف شاراتك الخاصة.</p></div></div></div><div class="settings-note">${icon('info')}<div>الصفقات المعروضة عند البداية توضيحية لتجربة التطبيق. استخدم «إعادة تعيين» للبدء من الصفر. لا توجد أي اتصالات خارجية.</div></div>`,`<button class="btn btn-primary" id="help-close">فهمت، لننطلق ${icon('arrow')}</button>`,{icon:'help'});$('#help-close').onclick=closeModal;}
+  async function installApp(){if(installPrompt){installPrompt.prompt();const result=await installPrompt.userChoice;if(result.outcome==='accepted')showToast('تم تثبيت تحدّي على جهازك.');installPrompt=null;return;}openModal('ثبّت تحدّي على هاتفك',`<div class="help-grid"><div class="help-item">${icon('download')}<div><h3>تطبيق خفيف، بدون مكتبات خارجية</h3><p>احفظ ملف index.html على جهازك أو افتحه من عنوان HTTPS للتثبيت.</p></div></div></div><ol class="install-steps"><li><strong>على Android / Chrome:</strong> افتح قائمة المتصفح ⋮ ثم اختر «التثبيت» أو «إضافة إلى الشاشة الرئيسية».</li><li><strong>على iPhone / Safari:</strong> اضغط مشاركة، ثم «إضافة إلى الشاشة الرئيسية».</li><li>بعد فتح التطبيق، تعمل جميع الأدوات دون إنترنت. احتفظ بنسخة JSON قبل مسح بيانات المتصفح.</li></ol>`,`<button class="btn btn-primary" id="install-close">حسناً</button>`,{icon:'download'});$('#install-close').onclick=closeModal;}
+  let pwaIconCache = null;
+  function makePwaIcons() {
+    const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="128" fill="#34d6a0"/><path d="M128 352V250h64v102m48 0V192h64v160m48 0V120h64v232" fill="none" stroke="#0d141e" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const svg = 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(iconSvg);
+    const png = size => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(size/512,size/512);
+      ctx.fillStyle = '#34d6a0';
+      rounded(ctx,0,0,512,512,128); ctx.fill();
+      ctx.strokeStyle = '#0d141e'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(128,352); ctx.lineTo(128,250); ctx.lineTo(192,250); ctx.lineTo(192,352);
+      ctx.moveTo(240,352); ctx.lineTo(240,192); ctx.lineTo(304,192); ctx.lineTo(304,352);
+      ctx.moveTo(352,352); ctx.lineTo(352,120); ctx.lineTo(416,120); ctx.lineTo(416,352);
+      ctx.stroke();
+      return canvas.toDataURL('image/png');
+    };
+    return {svg,png192:png(192),png512:png(512)};
+  }
+  function updateManifest() {
+    return; // manifest.json والأيقونات أصبحت ملفات ثابتة
+    if (!pwaIconCache) pwaIconCache = makePwaIcons();
+    $('#app-icon').href = pwaIconCache.svg;
+    $('#apple-icon').href = pwaIconCache.png192;
+    let scope = './';
+    let startUrl = './';
+    try {
+      if (/^https?:|^file:/.test(location.protocol)) {
+        scope = new URL('.',location.href).href;
+        startUrl = location.href.split('#')[0];
+      }
+    } catch (error) {}
+    const manifest = {
+      id:location.pathname || './',
+      name:`تحدي ${state.settings.initial} ${state.settings.currency} ← ${state.settings.goal} ${state.settings.currency}`,
+      short_name:'تحدّي',
+      description:'نظام محاكاة وتسيير الصفقات التجارية. بياناتك محلية وآمنة.',
+      lang:'ar', dir:'rtl', start_url:startUrl,
+      scope, display:'standalone', orientation:'portrait-primary',
+      background_color:'#0d141e', theme_color:'#34d6a0',
+      icons:[
+        {src:pwaIconCache.svg,sizes:'any',type:'image/svg+xml',purpose:'any maskable'},
+        {src:pwaIconCache.png192,sizes:'192x192',type:'image/png',purpose:'any'},
+        {src:pwaIconCache.png512,sizes:'512x512',type:'image/png',purpose:'any maskable'}
+      ]
+    };
+    $('#app-manifest').href = 'data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));
+  }
+  function openDB() {
+    return new Promise((resolve,reject) => {
+      if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+      const request = indexedDB.open(DB_NAME,1);
+      request.onupgradeneeded = () => {
+        const database = request.result;
+        if (!database.objectStoreNames.contains(DB_STORE)) database.createObjectStore(DB_STORE);
+      };
+      request.onsuccess = () => {
+        db = request.result;
+        db.onversionchange = () => db.close();
+        resolve(db);
+      };
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error('Database blocked'));
+    });
+  }
+  function readDB() {
+    return new Promise((resolve,reject) => {
+      const request = db.transaction(DB_STORE,'readonly').objectStore(DB_STORE).get('state');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+  async function saveState() {
+    const data = JSON.parse(JSON.stringify(state));
+    if (db) {
+      try {
+        await new Promise((resolve,reject) => {
+          const transaction = db.transaction(DB_STORE,'readwrite');
+          transaction.objectStore(DB_STORE).put(data,'state');
+          transaction.oncomplete = resolve;
+          transaction.onerror = () => reject(transaction.error);
+          transaction.onabort = () => reject(transaction.error);
+        });
+        $('#save-status').textContent = 'محفوظ على جهازك';
+        try { localStorage.removeItem(STORAGE_KEY); localStorage.setItem('tahaddi-migrated-v1','1'); } catch (e) {}
+      } catch (error) {
+        const fallback = fallbackSave(data);
+        showToast(fallback ? 'تعذّر IndexedDB. تم الحفظ في التخزين البديل.' : 'تعذّر الحفظ. صدّر نسخة JSON لحماية بياناتك.', fallback?'warn':'error',6000);
+      }
+    } else {
+      fallbackSave(data);
+    }
+    renderStorage();
+  }
+  function fallbackSave(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+      $('#save-status').textContent = 'حفظ محلي نشط';
+      return true;
+    } catch (error) {
+      $('#save-status').textContent = 'تعذّر الحفظ';
+      showToast('مساحة التخزين ممتلئة. صدّر نسخة JSON لحفظ بياناتك.','error',7000);
+      return false;
+    }
+  }
+  function migrateLocal() {
+    try {
+      const own = localStorage.getItem(STORAGE_KEY);
+      if (own) {
+        try {
+          const parsed = JSON.parse(own);
+          if (Array.isArray(parsed.trades)) return normalizeState(parsed);
+        } catch (error) {}
+      }
+      if (localStorage.getItem('tahaddi-migrated-v1')) return null;
+      const keys = Object.keys(localStorage).sort((a,b)=>{
+        const priority = key => /challenge|tahaddi|trade|100/i.test(key)?0:1;
+        return priority(a)-priority(b);
+      });
+      for (const key of keys) {
+        if (key===STORAGE_KEY || key==='tahaddi-migrated-v1') continue;
+        try {
+          const raw = JSON.parse(localStorage.getItem(key));
+          const data = raw?.data || raw;
+          if (data && Array.isArray(data.trades) && (data.settings || data.badges || data.capital !== undefined || /challenge|tahaddi|trade|100/i.test(key))) {
+            const migrated = normalizeState(data);
+            localStorage.setItem('tahaddi-migrated-v1','1');
+            return migrated;
+          }
+        } catch (error) {}
+      }
+    } catch (error) {}
+    return null;
+  }
+  async function initStorage() {
+    try {
+      await openDB();
+      const saved = await readDB();
+      if (saved && !touched) {
+        state = normalizeState(saved);
+      } else if (!touched) {
+        const migrated = migrateLocal();
+        if (migrated) state = migrated;
+        await saveState();
+      }
+      if (touched) await saveState();
+    } catch (error) {
+      const migrated = migrateLocal();
+      if (migrated && !touched) state = migrated;
+      fallbackSave(state);
+    }
+    renderAll();
+  }
+  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function animateNumber(element,target,digits,format) {
+    if (!element) return;
+    const to = Number(target)||0;
+    const from = element.dataset.rawValue===undefined ? NaN : Number(element.dataset.rawValue);
+    element.dataset.rawValue = String(to);
+    if (reduceMotion() || !Number.isFinite(from) || Math.abs(to-from)<0.01) { element.textContent = format(to,digits); return; }
+    const duration = 560, started = performance.now();
+    if (element.countFrame) cancelAnimationFrame(element.countFrame);
+    const tick = now => {
+      const progress = clamp((now-started)/duration,0,1);
+      element.textContent = format(from+(to-from)*(1-Math.pow(1-progress,3)),digits);
+      if (progress<1) element.countFrame = requestAnimationFrame(tick);
+      else element.textContent = format(to,digits);
+    };
+    element.countFrame = requestAnimationFrame(tick);
+  }
+  function renderTicker() {
+    const track = $('#ticker-inner');
+    if (!track) return;
+    const currency = state.settings.currency;
+    const sold = state.trades.filter(t=>t.status==='sold').sort((a,b)=>dateValue(b.sellDate)-dateValue(a.sellDate));
+    const items = [];
+    if (sold.length) { const last = sold[0]; items.push({tone:net(last)>=0?'green':'red',label:'أحدث بيع',text:`${last.name} • ${signed(net(last),0)} ${currency}`}); }
+    items.push({tone:'blue',label:'المخزون',text:`${metrics.open} صفقات مفتوحة • ${num(metrics.inventory,0)} ${currency}`});
+    if (metrics.stale) items.push({tone:'amber',label:'ركود',text:`${metrics.stale} صفقة تجاوزت ${state.settings.staleDays} يوماً`});
+    items.push({tone:metrics.profit<0?'red':'green',label:'صافي الربح',text:`${signed(metrics.profit,0)} ${currency}`});
+    items.push({tone:'purple',label:'أفضل سلسلة',text:`${num(metrics.bestStreak,0)} أرباح متتالية`});
+    items.push({tone:'blue',label:'المرحلة',text:phase()});
+    items.push({tone:'purple',label:'الشارات',text:`${state.badges.filter(b=>b.earnedAt).length} / ${state.badges.length} مفتوحة`});
+    if (!state.trades.length) items.push({tone:'amber',label:'البداية',text:'لا صفقات بعد — أضف أول صفقة لك'});
+    const line = items.map(item=>`<span class="ticker-item ${item.tone}"><i></i>${esc(item.label)}: <strong>${esc(item.text)}</strong></span>`).join('');
+    track.innerHTML = line+line;
+  }
+  function initReveals() {
+    document.body.classList.add('motion');
+    const targets = $$('.reveal');
+    if (!targets.length) return;
+    if (!window.IntersectionObserver) { targets.forEach(el=>el.classList.add('in')); return; }
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
+      });
+    },{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(el=>observer.observe(el));
+    setTimeout(()=>targets.forEach(el=>el.classList.add('in')),2400);
+  }
+  function setNav(id){$$('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));$('#breadcrumb-current').textContent=({overview:'نظرة عامة',ledger:'سجل الصفقات',analytics:'التحليلات',achievements:'الشارات والإنجازات'})[id]||'نظرة عامة';if(id==='overview')window.scrollTo({top:0,behavior:'smooth'});else $('#'+id)?.scrollIntoView({behavior:'smooth',block:'start'});closeSidebar();}
+  function closeSidebar(){$('#sidebar').classList.remove('open');$('#mobile-overlay').classList.remove('open');}
+  function setupEvents() {
+    $('#add-trade-btn').onclick = () => tradeForm();
+    $('#story-btn').onclick = storyCard;
+    $('#motivation-story').onclick = storyCard;
+    $('#settings-btn').onclick = openSettings;
+    $('#sidebar-settings').onclick = openSettings;
+    $('#workspace-btn').onclick = openSettings;
+    $('#profile-btn').onclick = openSettings;
+    $('#theme-btn').onclick = () => {
+      state.theme = state.theme==='dark'?'light':'dark';
+      touched = true;
+      renderHeader(); renderChart(); saveState();
+    };
+    $('#manage-badges').onclick = badgeManager;
+    $('#sidebar-backup').onclick = backupModal;
+    $('#sidebar-help').onclick = helpModal;
+    $('#export-csv').onclick = exportCSV;
+    $('#export-json').onclick = exportJSON;
+    $('#import-json').onclick = () => $('#import-file').click();
+    $('#import-file').onchange = e => importJSON(e.target.files[0]);
+    $('#reset-btn').onclick = resetChallenge;
+    $('#start-fresh').onclick = resetChallenge;
+    $('#menu-btn').onclick = () => {
+      $('#sidebar').classList.toggle('open');
+      $('#mobile-overlay').classList.toggle('open');
+    };
+    $('#mobile-overlay').onclick = closeSidebar;
+    $$('[data-nav]').forEach(b=>b.onclick=()=>setNav(b.dataset.nav));
+    $('.brand').onclick = e => { e.preventDefault(); setNav('overview'); };
+  }
+  function bindLedgerEvents() {
+    $('#trade-search').oninput = e => { ui.search=e.target.value; ui.page=1; renderLedger(); };
+    $('#category-filter').innerHTML = '<option value="all">كل التصنيفات</option>'+categories.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
+    $('#category-filter').onchange = e => { ui.category=e.target.value; ui.page=1; renderLedger(); };
+    $('#filter-chips').onclick = e => {
+      const button = e.target.closest('[data-filter]');
+      if (!button) return;
+      ui.filter=button.dataset.filter; ui.page=1; renderLedger();
+    };
+    $('#category-toggle').onclick = () => { showAllCategories=!showAllCategories; renderCategories(); };
+    $('#category-list').onclick = e => {
+      const button = e.target.closest('[data-category]');
+      if (!button) return;
+      ui.category=button.dataset.category; ui.filter='all'; ui.search=''; ui.page=1;
+      $('#trade-search').value=''; renderLedger(); setNav('ledger');
+    };
+    $('#badge-grid').onclick = e => {
+      const button = e.target.closest('[data-badge]');
+      if (button) badgeDetail(button.dataset.badge);
+      else if (e.target.closest('#empty-badge-add')) badgeEditor();
+    };
+    $('#ledger-body').onclick = e => {
+      const button = e.target.closest('[data-action]');
+      if (button) {
+        const id = button.dataset.id;
+        if (button.dataset.action==='edit') tradeForm(id);
+        if (button.dataset.action==='sell') sellTrade(id);
+        if (button.dataset.action==='delete') deleteTrade(id);
+        if (button.dataset.action==='image') lightbox(id);
+      }
+      if (e.target.closest('#empty-action')) {
+        if (ui.search || ui.filter!=='all' || ui.category!=='all') {
+          ui.search=''; ui.filter='all'; ui.category='all'; ui.page=1;
+          $('#trade-search').value=''; renderLedger();
+        } else tradeForm();
+      }
+    };
+    $('#pagination').onclick = e => {
+      const button = e.target.closest('[data-page]');
+      if (!button || button.disabled) return;
+      ui.page=Number(button.dataset.page); renderLedger();
+    };
+    $$('[data-sort]').forEach(button=>button.onclick=()=>{
+      if (sortField===button.dataset.sort) sortDirection *= -1;
+      else { sortField=button.dataset.sort; sortDirection=-1; }
+      ui.page=1; renderLedger();
+    });
+    $$('[data-range]').forEach(button=>button.onclick=()=>{
+      chartRange=button.dataset.range; chartHover=-1;
+      $('#chart-tooltip').classList.add('hidden');
+      $$('[data-range]').forEach(el=>el.classList.toggle('active',el===button));
+      renderChart();
+    });
+  }
+  function bindMotionAndChartEvents() {
+    initReveals();
+    $('#equity-chart').addEventListener('pointermove',showChartTooltip);
+    $('#equity-chart').addEventListener('pointerdown',showChartTooltip);
+    $('#equity-chart').addEventListener('pointerleave',()=>{
+      chartHover=-1; $('#chart-tooltip').classList.add('hidden'); renderChart();
+    });
+    $('#equity-chart').addEventListener('keydown',e=>{
+      if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+        e.preventDefault();
+        chartHover=clamp(chartHover+(e.key==='ArrowRight'?1:-1),0,chartPoints.length-1);
+        const point=chartPoints[chartHover];
+        if (point) showChartTooltip({clientX:$('#equity-chart').getBoundingClientRect().left+point.x});
+      }
+      if (e.key==='Escape') { $('#chart-tooltip').classList.add('hidden'); chartHover=-1; renderChart(); }
+    });
+    document.addEventListener('keydown',e=>{
+      if (e.key==='Escape') { closeModal(); closeSidebar(); }
+      if (e.key==='Tab' && $('#modal-root').children.length) {
+        const focusable=$$('button:not(:disabled),input:not([type="hidden"]),select,textarea,a[href],[tabindex="0"]',$('#modal-root')).filter(el=>el.offsetParent!==null);
+        if (!focusable.length) return;
+        const first=focusable[0], last=focusable[focusable.length-1];
+        if (e.shiftKey && document.activeElement===first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement===last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installPrompt=e; });
+    window.addEventListener('resize',()=>requestAnimationFrame(renderChart));
+    if (window.ResizeObserver) new ResizeObserver(()=>requestAnimationFrame(renderChart)).observe($('#chart-wrap'));
+  }
+  function announceFailure(message) {
+    if (document.body.dataset.scriptError) return;
+    document.body.dataset.scriptError = '1';
+    showToast(message,'error',9000);
+  }
+  function boot() {
+    const stages = [
+      ['أزرار لوحة التحكم',setupEvents],
+      ['بحث وفلترة السجل',bindLedgerEvents],
+      ['المخطط والحركات',bindMotionAndChartEvents],
+      ['عرض البيانات',renderAll]
+    ];
+    let failed = false;
+    for (const [label,stage] of stages) {
+      try { stage(); }
+      catch (error) { failed = true; console.error(`تعذّر تفعيل ${label}:`,error); }
+    }
+    if (failed) announceFailure('تم تعطّل بعض الأقسام. صدّر نسخة JSON لحماية بياناتك ثم أعد تحميل الصفحة.');
+    initStorage();
+  }
+  window.addEventListener('error', event => console.error('خطأ غير متوقع:',event.message||event.error));
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+  </script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(e => console.log('SW error', e)));
+}
+</script>
+</body>
+</html>
